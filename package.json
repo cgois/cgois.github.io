@@ -9,7 +9,6 @@
     "build": "hugo --minify"
   },
   "dependencies": {
-    "@tailwindcss/cli": "^4.1.12",
     "@tailwindcss/typography": "^0.5.10",
     "preact": "^10.27.2"
   },
@@ -18,6 +17,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "tailwindcss": "^4.1.16"
+    "@tailwindcss/cli": "^4.1.17",
+    "tailwindcss": "^4.1.17"
   }
 }
