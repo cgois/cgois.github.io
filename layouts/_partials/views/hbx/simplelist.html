@@ -1,0 +1,11 @@
+{{- $it := index . "item" -}}
+<li class="my-1">
+  {{- if $it.RelPermalink -}}
+    <a href="{{ $it.RelPermalink }}">{{ $it.Title }}</a>
+  {{- else -}}
+    {{ $it.Title }}
+  {{- end }}
+  {{- with $it.Date }}
+    <span class="text-sm text-gray-500">({{ .Format "2006-01-02" }})</span>
+  {{- end }}
+</li>

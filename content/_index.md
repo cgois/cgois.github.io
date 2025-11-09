@@ -12,7 +12,7 @@ sections:
   - block: resume-biography-3
     content:
       # Choose a user profile to display (a folder name within `content/authors/`)
-      username: admin
+      username: carlos-de-gois
       text: ''
       # Show a call-to-action button under your biography? (optional)
       # button:
@@ -52,6 +52,17 @@ sections:
   #   design:
   #     view: article-grid
   #     columns: 2
+  - block: collection
+    id: news
+    content:
+      title: News
+      count: 6
+      filters:
+        folders: [news]
+      sort_by: Date
+      sort_ascending: false
+    design:
+      view: hbx/simplelist
   - block: collection
     content:
       title: Recent publications

@@ -9,16 +9,19 @@ main:
     weight: 10
   - name: Projects
     url: projects/
-    weight: 12
+    weight: 40
+  - name: News
+    url: /news
+    weight: 20
   - name: Publications
     url: /publications
-    weight: 11
+    weight: 30
   - name: Blog
     url: blog/
-    weight: 13
+    weight: 50
   - name: Personal
     url: personal/
-    weight: 14
+    weight: 60
   # - name: Talks
   #   url: /#talks
   #   weight: 13

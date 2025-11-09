@@ -12,7 +12,7 @@ design:
 sections:
   - block: resume-experience
     content:
-      username: admin
+      username: carlos-de-gois
     design:
       # Hugo date format
       date_format: 'January 2006'
@@ -21,15 +21,15 @@ sections:
   - block: resume-skills
     content:
       title: Skills & Hobbies
-      username: admin
+      username: carlos-de-gois
     design:
       show_skill_percentage: false
   - block: resume-awards
     content:
       title: Awards
-      username: admin
+      username: carlos-de-gois 
   - block: resume-languages
     content:
       title: Languages
-      username: admin
+      username: carlos-de-gois
 ---
