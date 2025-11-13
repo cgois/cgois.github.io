@@ -1,0 +1,2232 @@
+<!doctype html>
+<!-- This site was created with Hugo Blox. https://hugoblox.com -->
+<!-- Last Published: November 13, 2025 --><html lang="en-us" dir="ltr"
+      data-wc-theme-default="system">
+  
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="generator" content="Hugo Blox Builder 0.9.0" />
+
+  
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Carlos de Gois" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="A tutorial with a bunch of examples of using SDP in quantum information problems (entanglement, joint measurability, violation of Bell inequalities...), written in Python, Julia and Mathematica." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://example.com/blog/quantum_info_sdps/" />
+
+  
+  
+  
+  
+    
+    <link rel="stylesheet" href="/css/themes/indigo.min.css" />
+  
+
+  
+  
+  
+    
+
+  
+  
+  
+  
+  
+  
+  
+    
+      
+        <link rel="stylesheet" href="/css/_entry.fa3aa4f1f133954780ea7133bdb2fd349eeb2c9f6e28437e7c186d1f8b3b7e1f.css" integrity="sha256-&#43;jqk8fEzlUeA6nEzvbL9NJ7rLJ9uKEN&#43;fBhtH4s7fh8=" crossorigin="anonymous">
+      
+    
+  
+
+
+  
+
+  
+  
+  
+
+  
+    
+    <link href="/css/custom.min.e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css" rel="stylesheet" />
+  
+
+  <script src="/js/hb-head.min.4f709a77731090398c609176d6a8ca70c152ef89185db97631774ffe9011d746.js" integrity="sha256-T3Cad3MQkDmMYJF21qjKcMFS74kYXbl2MXdP/pAR10Y=" crossorigin="anonymous"></script>
+
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+  <link rel="icon" type="image/png" href="/media/icon_hu_c545d605fbaba839.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hu_b7aec86dcb688f0.png" />
+
+  <link rel="canonical" href="https://example.com/blog/quantum_info_sdps/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+
+  
+  
+    
+    
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Hugo Academic CV Theme" />
+  <meta property="og:url" content="https://example.com/blog/quantum_info_sdps/" />
+  <meta property="og:title" content="Semidefinite programming in quantum information | Hugo Academic CV Theme" />
+  <meta property="og:description" content="A tutorial with a bunch of examples of using SDP in quantum information problems (entanglement, joint measurability, violation of Bell inequalities...), written in Python, Julia and Mathematica." /><meta property="og:image" content="https://example.com/media/icon_hu_982c5d63a71b2961.png" />
+    <meta property="twitter:image" content="https://example.com/media/icon_hu_982c5d63a71b2961.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2022-08-08T16:01:30&#43;02:00"
+      />
+    
+    <meta property="article:modified_time" content="2022-08-08T16:01:30&#43;02:00">
+  
+
+  
+
+
+    
+
+
+
+
+
+
+  
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://example.com/blog/quantum_info_sdps/"
+  },
+  "headline": "Semidefinite programming in quantum information",
+  
+  "datePublished": "2022-08-08T16:01:30+02:00",
+  "dateModified": "2022-08-08T16:01:30+02:00",
+  
+  "author": {
+    "@type": "Person",
+    "name": "Carlos de Gois"
+  },
+  
+  "publisher": {
+    "@type": "Organization",
+    "name": "Hugo Academic CV Theme",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://example.com/media/icon_hu_a6282450d1fd5f43.png"
+    }
+  },
+  "description": "A tutorial with a bunch of examples of using SDP in quantum information problems (entanglement, joint measurability, violation of Bell inequalities...), written in Python, Julia and Mathematica."
+}
+</script>
+
+  
+
+  
+
+
+  <title>Semidefinite programming in quantum information | Hugo Academic CV Theme</title>
+
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <style>
+    @font-face {
+      font-family: 'Inter var';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url(/dist/font/Inter.var.woff2) format(woff2);
+    }
+  </style>
+
+  
+
+  
+  
+
+
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+    
+    
+      
+      
+      
+    
+    
+  
+
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+  
+  
+
+  
+  
+
+  
+
+  
+  
+    
+    
+      
+      
+      
+    
+      
+      
+      
+    
+    
+  
+
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+  
+  
+
+  
+  
+
+  
+
+  
+  
+    
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+    
+  
+
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+  
+  
+
+  
+  
+
+  
+
+  
+  
+    
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+    
+  
+
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+    
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <script
+    defer
+    src="/js/hugo-blox-en.min.7a2f49327757dacc92e41276f49533fb0a727d7f46d2719ef5a483d66942de13.js"
+    integrity="sha256-ei9JMndX2syS5BJ29JUz&#43;wpyfX9G0nGe9aSD1mlC3hM="
+  ></script>
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+<link type="text/css" rel="stylesheet" href="/dist/pagefind/pagefind-ui.be766eb419317a14ec769d216e9779bfe8f3737c80e780f4ba0dafb57a41a482.css" integrity="sha256-vnZutBkxehTsdp0hbpd5v&#43;jzc3yA54D0ug2vtXpBpII=" />
+
+
+<script src="/dist/pagefind/pagefind-ui.87693d7c6f2b3b347ce359d0ede762c033419f0a32b22ce508c335a81d841f1b.js" integrity="sha256-h2k9fG8rOzR841nQ7ediwDNBnwoysizlCMM1qB2EHxs="></script>
+
+
+<script id="search-config" type="application/json">{"baseUrl":"/"}</script>
+
+<style>
+  html.dark {
+    --pagefind-ui-primary: #eeeeee;
+    --pagefind-ui-text: #eeeeee;
+    --pagefind-ui-background: #152028;
+    --pagefind-ui-border: #152028;
+    --pagefind-ui-tag: #152028;
+  }
+
+   
+  .search-close > svg {
+    height: calc(64px * var(--pagefind-ui-scale));
+    width: calc(64px * var(--pagefind-ui-scale));
+  }
+</style>
+
+<script defer src="/js/hb-search.min.4b44970077f9b8dbb07f9abdbfe86060821705a17efd24530e336de452d72890.js" integrity="sha256-S0SXAHf5uNuwf5q9v&#43;hgYIIXBaF&#43;/SRTDjNt5FLXKJA=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link type="text/css" rel="stylesheet" href="/dist/lib/katex/katex.min.19095127357ed6d29fe0a63a6b000c913a89f7f1963b765dd3715e97c9852e75.css" integrity="sha256-GQlRJzV&#43;1tKf4KY6awAMkTqJ9/GWO3Zd03Fel8mFLnU=" />
+  
+  
+  <script defer src="/dist/lib/katex/katex.min.e8d885505949f3a5f4abdd5dd0d53696bd1371ad26ffbf4f310dcd77c8cdae89.js" integrity="sha256-6NiFUFlJ86X0q91d0NU2lr0Tca0m/79PMQ3Nd8jNrok="></script>
+  
+  
+  
+  
+  <script defer src="/js/katex-renderer.e9539d1c06881a091fd4e706efd9ab2bc1a59c31a9febd3ce2cdbe3b70b7c6a4.js" integrity="sha256-6VOdHAaIGgkf1OcG79mrK8GlnDGp/r084s2&#43;O3C3xqQ="></script>
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
+</head>
+
+  <body class="dark:bg-hb-dark dark:text-white page-wrapper" id="top">
+    <div id="page-bg"></div>
+    <div class="page-header sticky top-0 z-30">
+      
+      
+      
+        
+          <header id="site-header" class="header">
+  <nav class="navbar px-3 flex justify-start">
+    <div class="order-0 h-full">
+      
+      <a class="navbar-brand" href="/" title="Hugo Academic CV Theme">
+        Carlos de Gois
+      </a>
+    </div>
+    
+    <input id="nav-toggle" type="checkbox" class="hidden" />
+    <label
+      for="nav-toggle"
+      class="order-3 cursor-pointer flex items-center lg:hidden text-dark dark:text-white lg:order-1">
+      <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20">
+        <title>Open Menu</title>
+        <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
+      </svg>
+      <svg id="hide-button" class="h-6 fill-current hidden" viewBox="0 0 20 20">
+        <title>Close Menu</title>
+        <polygon
+          points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
+          transform="rotate(45 10 10)"></polygon>
+      </svg>
+    </label>
+    
+
+    
+    
+    <ul
+      id="nav-menu"
+      class="navbar-nav order-3 hidden lg:flex w-full pb-6 lg:order-1 lg:w-auto lg:space-x-2 lg:pb-0 xl:space-x-8 justify-start
+      ">
+      
+      
+      
+      
+      
+      
+      <li class="nav-item">
+        <a
+          class="nav-link "
+          
+          href="/"
+        >Home</a
+        >
+      </li>
+      
+      
+      
+      
+      
+      
+      <li class="nav-item">
+        <a
+          class="nav-link "
+          
+          href="/news"
+        >News</a
+        >
+      </li>
+      
+      
+      
+      
+      
+      
+      <li class="nav-item">
+        <a
+          class="nav-link "
+          
+          href="/publications"
+        >Publications</a
+        >
+      </li>
+      
+      
+      
+      
+      
+      
+      <li class="nav-item">
+        <a
+          class="nav-link "
+          
+          href="/projects/"
+        >Projects</a
+        >
+      </li>
+      
+      
+      
+      
+      
+      
+      <li class="nav-item">
+        <a
+          class="nav-link "
+          
+          href="/blog/"
+        >Blog</a
+        >
+      </li>
+      
+      
+      
+      
+      
+      
+      <li class="nav-item">
+        <a
+          class="nav-link "
+          
+          href="/personal/"
+        >Personal</a
+        >
+      </li>
+      
+      
+      
+    </ul>
+
+    <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
+
+      
+      
+      
+      <button
+        aria-label="toggle search"
+        class="text-black hover:text-primary  inline-block px-3 text-xl dark:text-white"
+        data-search-toggle>
+        <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+      </button>
+      
+
+      
+      
+      <div class="px-3 text-black hover:text-primary-700 dark:text-white dark:hover:text-primary-300
+            [&.active]:font-bold [&.active]:text-black/90 dark:[&.active]:text-white">
+        <button class="theme-toggle mt-1" accesskey="t" title="appearance">
+          <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" class="block dark:hidden">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" class="hidden dark:block">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+      
+
+      
+      
+
+      
+      
+    </div>
+  </nav>
+</header>
+
+<div
+  id="search-wrapper"
+  class="hidden fixed inset-0 z-50 bg-white dark:bg-gray-900 flex flex-col overflow-hidden"
+>
+  <div class="flex justify-end p-3">
+    <button
+      aria-label="search"
+      class="search-close text-black hover:text-primary dark:text-white"
+      data-search-toggle
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="search" class="flex-1 overflow-y-auto p-3">
+    
+  </div>
+</div>
+
+
+        
+      
+    </div>
+    <div class="page-body  my-10">
+      
+
+
+
+
+
+<div class="mx-auto flex max-w-screen-xl">
+  
+
+
+
+<aside class="hb-sidebar-container max-lg:[transform:translate3d(0,-100%,0)] lg:hidden xl:block">
+  
+  <div class="px-4 pt-4 lg:hidden">
+    
+    
+  </div>
+  <div class="hb-scrollbar lg:h-[calc(100vh-var(--navbar-height))]">
+    <ul class="flex flex-col gap-1 lg:hidden">
+      
+      
+        <li class=""><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/events/"
+    
+  >Recent &amp; Upcoming Talks
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a><div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/events/example/"
+    
+  >Example Talk
+    </a>
+              
+            </li></ul>
+      </div></li>
+        <li class=""><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/news/"
+    
+  >News
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a><div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/news/2025-10-20-gdr-teq-talk/"
+    
+  >Got a contributed talk at GdR TeQ 2025 in Grenoble
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/news/2025-10-02-ket-juliacon/"
+    
+  >Ket.jl had a poster at JuliaCon Local Paris presented by Sébastien!
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/news/2025-09-10-msca-application/"
+    
+  >Applied for a Marie-Curie fellowship (fingers crossed until February)
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/news/2025-06-01-postdoc/"
+    
+  >Starting a postdoc in the PhIQus team with Marc-Olivier Renou
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/news/2025-05-16-phd-defense/"
+    
+  >Defended my PhD thesis (and was approved summa cum laude!)
+    </a>
+              
+            </li></ul>
+      </div></li>
+        <li class=""><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/"
+    
+  >Publications
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a><div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/vieira-can-2025/"
+    
+  >Can outcome communication explain Bell nonlocality?
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/hansenne-optimal-2025/"
+    
+  >Optimal Overlapping Tomography
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/de-gois-certifying-2025/"
+    
+  >Certifying quantum states and their properties through correlations, communication and tomography
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/de-gois-user-friendly-2024/"
+    
+  >User-friendly confidence regions for quantum state tomography
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/vieira-interplays-2023/"
+    
+  >Interplays between classical and quantum entanglement-assisted communication scenarios
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/de-gois-complete-2023/"
+    
+  >Complete Hierarchy for High-Dimensional Steering Certification
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/de-gois-uncertainty-2023/"
+    
+  >Uncertainty relations from graph theory
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/de-gois-general-2021/"
+    
+  >General Method for Classicality Certification in the Prepare and Measure Scenario
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/moreno-semi-device-independent-2021/"
+    
+  >Semi-device-independent certification of entanglement in superdense coding
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/publications/de-gois-classicality-2021/"
+    
+  >Classicality and dense coding in the prepare and measure scenario
+    </a>
+              
+            </li></ul>
+      </div></li>
+        <li class=""><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/"
+    
+  >Courses
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a><div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/"
+    
+  >Hugo Blox
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a>
+              <div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/getting-started/"
+    
+  >Getting Started
+    </a>
+              
+            </li><li class="flex flex-col open"><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/"
+    
+  >Guide
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a>
+              <div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/project-structure/"
+    
+  >Project Structure
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/configuration/"
+    
+  >Configuration
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/formatting/"
+    
+  >Formatting
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a>
+              <div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/formatting/media/"
+    
+  >Embed Media
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/formatting/button/"
+    
+  >Buttons
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/formatting/callout/"
+    
+  >Callouts
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/formatting/cards/"
+    
+  >Cards
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/formatting/toggle/"
+    
+  >Spoilers
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/guide/formatting/steps/"
+    
+  >Steps
+    </a>
+              
+            </li></ul>
+      </div>
+            </li></ul>
+      </div>
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/reference/"
+    
+  >Reference
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a>
+              <div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/reference/customization/"
+    
+  >Customization
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/courses/hugo-blox/reference/i18n/"
+    
+  >Internationalization (i18n)
+    </a>
+              
+            </li></ul>
+      </div>
+            </li></ul>
+      </div>
+            </li></ul>
+      </div></li>
+        <li class=""><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/projects/"
+    
+  >Projects
+    </a></li>
+        <li class=""><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/experience/"
+    
+  >Experience
+    </a></li>
+        <li class="open"><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/blog/"
+    
+  >Blog
+        <span data-hb-sidebar-toggle>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-[18px] min-w-[18px] rounded-sm p-0.5 hover:bg-gray-800/5 dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="origin-center transition-transform rtl:-rotate-180"></path></svg>
+        </span>
+    </a><div class="ltr:pr-0 overflow-hidden">
+        <ul class="hb-sidebar-list"><li class="flex flex-col open"><a
+    class="hb-sidebar-custom-link
+      sidebar-active-item bg-primary-100 font-semibold text-primary-800 dark:bg-primary-300 dark:text-primary-900"
+    href="/blog/quantum_info_sdps/"
+    
+  >Semidefinite programming in quantum information
+    </a>
+  
+    <ul class="hb-sidebar-mobile-toc"><li>
+              <a
+                href="#tools"
+                class="hb-docs-link"
+              >Tools</a>
+            </li>
+          <li>
+              <a
+                href="#entanglement-via-ppt-criterion-mathematica"
+                class="hb-docs-link"
+              >Entanglement via PPT criterion (Mathematica)</a>
+            </li>
+          <li>
+              <a
+                href="#joint-measurability-robustness-julia--convexjl"
+                class="hb-docs-link"
+              >Joint measurability robustness (Julia &#43; Convex.jl)</a>
+            </li>
+          <li>
+              <a
+                href="#violation-of-tilted-chsh-inequality-python--picos"
+                class="hb-docs-link"
+              >Violation of tilted CHSH inequality (Python &#43; PICOS)</a>
+            </li>
+          <li>
+              <a
+                href="#schmidt-number-certification-julia--jumpjl--complexoptinterfacejl"
+                class="hb-docs-link"
+              >Schmidt number certification (Julia &#43; JuMP.jl &#43; ComplexOptInterface.jl)</a>
+            </li>
+          </ul>
+  
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/blog/cvx_vs_picos/"
+    
+  >CVXPY vs. PICOS: performance comparison for linear programs
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/blog/panda2lrs/"
+    
+  >panda2lrs: user-friendly polytope representation in lrs
+    </a>
+              
+            </li><li class="flex flex-col "><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/blog/processpool/"
+    
+  >Parallelizing simple loops in Python
+    </a>
+              
+            </li></ul>
+      </div></li>
+        <li class=""><a
+    class="hb-sidebar-custom-link
+      text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-primary-800 dark:hover:text-gray-50"
+    href="/personal/"
+    
+  >WIP
+    </a></li>
+    </ul>
+
+    <div class="max-xl:hidden h-0 w-64 shrink-0"></div></div>
+
+</aside>
+  
+
+<nav class="hb-toc order-last hidden w-64 shrink-0 xl:block print:hidden px-4" aria-label="table of contents">
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  <div class="hb-scrollbar text-sm [hyphens:auto] sticky top-16 overflow-y-auto pr-4 pt-6 max-h-[calc(100vh-var(--navbar-height)-env(safe-area-inset-bottom))] -mr-4 rtl:-ml-4"><p class="mb-4 font-semibold tracking-tight">On this page</p><ul>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#tools">Tools</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 rtl:pr-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#programming-languages">Programming languages</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 rtl:pr-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#solvers">Solvers</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 rtl:pr-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#linear-programming">Linear programming</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 rtl:pr-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#semidefinite-programming">Semidefinite programming</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 rtl:pr-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#performance-comparison">Performance comparison</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 rtl:pr-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#modelling-systems">Modelling systems</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#entanglement-via-ppt-criterion-mathematica">Entanglement via PPT criterion (Mathematica)</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#joint-measurability-robustness-julia--convexjl">Joint measurability robustness (Julia &#43; Convex.jl)</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#violation-of-tilted-chsh-inequality-python--picos">Violation of tilted CHSH inequality (Python &#43; PICOS)</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#schmidt-number-certification-julia--jumpjl--complexoptinterfacejl">Schmidt number certification (Julia &#43; JuMP.jl &#43; ComplexOptInterface.jl)</a>
+      </li></ul>
+
+  
+  
+    
+    
+  
+
+
+
+    
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  </div>
+  </nav>
+
+
+  <article class="w-full break-words flex min-h-[calc(100vh-var(--navbar-height))] min-w-0 justify-center pb-8 pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+    <main class="w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12">
+
+      
+
+      <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Semidefinite programming in quantum information</h1>
+
+      <div class="mt-4 mb-16">
+      <div class="text-gray-500 dark:text-gray-300 text-sm flex items-center flex-wrap gap-y-2"><span class="mr-1">Aug 8, 2022</span>
+        
+
+        
+        
+
+        
+        <span class="mx-1">·</span>
+        <span class="mx-1">
+          19 min read
+        </span>
+        
+        </div>
+
+        <div class="mt-3">
+          
+
+
+
+
+        </div>
+      </div>
+
+
+
+      
+      
+      
+
+      
+      
+
+      <div class="prose prose-slate lg:prose-xl dark:prose-invert">
+        <p>During my master&rsquo;s I started collecting a list of quantum information problems that can be either solved or approximated with convex optimization. For obvious reasons (e.g., because quantum states and measurement effects are semidefinite operators satisfying linear constraints), <a href="https://en.wikipedia.org/wiki/Semidefinite_programming" target="_blank" rel="noopener">semidefinite programming</a> often pops up. Frequently, though, it is more difficult (and takes much more time) to actually solve those problems in practice than to understand them. Some of the many reasons are that (i) there is no one-size-fits-all set of tools and that (ii) you need to know at least the very basics of programming to be able to (iii) figure our the programming patterns that often appear in quantum information problems and to (iv) make sense of all the tools available and decide which to use.</p>
+<p>It would have saved me a lot of time to have more code examples when I started, and that is one of the reasons why I collected these simple applications of semidefinite programming to quantum information problems.</p>
+<p>(<strong>Note:</strong> I&rsquo;m assuming you know what a semidefinite program is. If you don&rsquo;t, take a look at <a href="https://epubs.siam.org/doi/abs/10.1137/1038003" target="_blank" rel="noopener">this paper</a> or, for a more quantum informational perspective, <a href="https://cs.uwaterloo.ca/~watrous/TQI-notes/TQI-notes.07.pdf" target="_blank" rel="noopener">this chapter in Watrous lecture notes</a>.)</p>
+<p>For a start, I will talk about some of the terminology and tools availables, with some tips of what you should look for when choosing a programming language, a solver and a modelling system. Then I will show some very simple examples implemented in several languages: PPT criterion for entanglement (Mathematica), joint measurability (Julia) and using a see-saw to maximize the violation of Bell inequalities (Python). If you already know all about that, in the end I discuss a more interesting example: how to implement a symmetric extensions hierarchy (with bosonic symmetry) that can certify the Schmidt number of a density operator.</p>
+<p>Time allowing, I will update this with my collection of SDPs in QI when I get to tidy up the codes or implement new ones&hellip;</p>
+<h2 id="tools">Tools</h2>
+<p>Many tools, free and paid, can help in solving optimization problems. It is important to have an overview of them because, as always, there are trade-offs in each choice: a more expressive programming language requires less coding and is easier to understand, but generally slower; the most natural mathematical expression of a program is not always the best way to code it etc. Knowing what you need to implement will often trim down your choice to one of a few sets of tools.</p>
+<h3 id="programming-languages">Programming languages</h3>
+<p>Many programming languages are commonly used to solve optimisation problems. Roughly in increasing order of “difficulty” to use are <em>MATLAB</em>, <em>Python</em>, <em>Julia</em>, <em>Fortran</em> and <em>C</em>. <em>Mathematica</em> is seldom used (mainly because it is slow, black-boxed and has few good packages for dealing with common patterns in optimisation), but it has it’s usefulness for simple prototyping.</p>
+<p>(<strong>Note:</strong> The ones listed above are general-purpose programming languages that you <em>can</em> use for optimisation, but many other things. Apart from them, there are also the so-called “modelling languages”, which are tuned specifically for mathematical optimisation. Famous ones are <a href="https://en.wikipedia.org/wiki/AMPL" target="_blank" rel="noopener">AMPL</a> and <a href="https://en.wikipedia.org/wiki/General_Algebraic_Modeling_System" target="_blank" rel="noopener">GAMS</a>. As I understand, they are routinely used in the industry, but I have no experience with them and haven&rsquo;t heard of anyone using it in quantum information.)</p>
+<h3 id="solvers">Solvers</h3>
+<p>These are the softwares that implement the algorithms to solve optimization problems. They are usually implemented in low-level languages and many different options (both open-source and commercial) exist for each types of optimization programs (linear programming, cone programming, nonlinear programming etc.) If all you care about is solving some small to medium-sized instances of optimization problems, you don’t have to care much about learning how the algorithms work, much less about doing your own implementations. These are very complicated programs, and highly optimized for speed, so the chances you’d come up with a better implementation are very slim anyway.</p>
+<h4 id="linear-programming">Linear programming</h4>
+<ul>
+<li><a href="https://www.gurobi.com/" target="_blank" rel="noopener">Gurobi</a> is frequently used for linear programming (although it can deal with other types of programs, such as quadratic programming and mixed-integer programming). It is proprietary but has free academic licenses (even if you want to set-up a license server in a cluster). It is very fast and a generally good choice for large programs.</li>
+<li><a href="https://github.com/ERGO-Code/HiGHS" target="_blank" rel="noopener">HiGHS</a> is open source and and has comparable performance.</li>
+<li>Other options include <a href="http://www.gnu.org/software/glpk/glpk.html" target="_blank" rel="noopener">GLPK</a> and many of the SDP solvers, such as <a href="https://github.com/embotech/ecos" target="_blank" rel="noopener">ECOS</a>.</li>
+</ul>
+<h4 id="semidefinite-programming">Semidefinite programming</h4>
+<ul>
+<li><a href="https://www.mosek.com/" target="_blank" rel="noopener">MOSEK</a> is frequently used for SDPs (and <a href="http://plato.asu.edu/ftp/sparse_sdp.html" target="_blank" rel="noopener">one of the fastest and most robust options</a>), but it can also solve quadratic programs, second-order cones and mixed-integer programs. Similarly to Gurobi, it is proprietary but provides academic licenses for single and cluster users. Although it is a remarkably fast solver (w.r.t. its precision), very large problems will require a <em>lot</em> of memory. In that case, you may try&hellip;</li>
+<li><a href="https://www.cvxgrp.org/scs/" target="_blank" rel="noopener">SCS</a>, which is open-source and implements a different method than MOSEK, one that requires less memory but perhaps running time (if you crank the precision to match those of MOSEK). With the default parameters, though, it performs comparably well, and the results are more than good enough for our use cases. For too large problems, this may currently be the only viable option.</li>
+<li><a href="http://sdpa.sourceforge.net/" target="_blank" rel="noopener">SDPA</a>, <a href="https://blog.nus.edu.sg/mattohkc/softwares/sdpt3/" target="_blank" rel="noopener">SDPT3</a> and <a href="https://github.com/sqlp/sedumi/" target="_blank" rel="noopener">SeDuMi</a> are also common choices with comparable performance.</li>
+</ul>
+<h4 id="performance-comparison">Performance comparison</h4>
+<p>Here are some performance comparisons of popular solvers:</p>
+<ul>
+<li><a href="http://plato.asu.edu/ftp/sparse_sdp.html" target="_blank" rel="noopener">Sparse SDPs</a> comparing MOSEK, SDPA, SeDuMi, SDPT3 and others.</li>
+<li><a href="http://plato.asu.edu/ftp/lpsimp.html" target="_blank" rel="noopener">Linear programming via simplex method</a> comparing Gurobi, MOSEK, GLPK etc.</li>
+<li><a href="http://plato.asu.edu/ftp/lpbar.html" target="_blank" rel="noopener">Linear programming via barrier methods</a> comparing Gurobi, MOSEK, HiGHS etc.</li>
+</ul>
+<h3 id="modelling-systems">Modelling systems</h3>
+<p>When you write an optimisation program on paper, it usually looks quite different from the “standard form” that a solver expects to be handed. This means that dealing directly with your solver is quite cumbersome and involves a lot of reformulations. For instance, you would have to put your complex variables into polar form to convert it to a real formulation, you would have to write your own routines to represent Kronecker products, traces and other common operations etc. Even worse, it is common to try out different solvers for a same problem, and since each of them works differently, you would have to rewrite everything in case you wanted to change solver midway through an implementation.</p>
+<p>That is one of the reasons why people created many packages to do this conversion automatically. Some of them, for the programming languages above, are:</p>
+<ul>
+<li><strong>MATLAB:</strong> <a href="https://yalmip.github.io/" target="_blank" rel="noopener">YALMIP</a>, <a href="http://cvxr.com/cvx/" target="_blank" rel="noopener">CVX</a></li>
+<li><strong>Python:</strong> <a href="https://www.cvxpy.org/" target="_blank" rel="noopener">CVXPY</a>, <a href="https://picos-api.gitlab.io/picos/index.html" target="_blank" rel="noopener">PICOS</a>, <a href="http://www.pyomo.org/" target="_blank" rel="noopener">Pyomo</a></li>
+<li><strong>Julia:</strong> <a href="https://jump.dev/JuMP.jl/stable/" target="_blank" rel="noopener">JuMP.jl</a>, <a href="https://jump.dev/Convex.jl/stable/" target="_blank" rel="noopener">Convex.jl</a></li>
+<li><strong>C</strong> and <strong>Fortran</strong>: In this case I think you&rsquo;d be fine finding your own libraries &amp;#128579.</li>
+</ul>
+<p>Because in quantum information we commonly use uncommon linear operations, you better do some planning on which packages to choose before you start writing your program, or you&rsquo;ll end up having to manually code all of them. Basically, you should look for (at least) support for complex numbers, partial trace, partial transpose and kronecker product.</p>
+<p>CVX, together with QETLAB, is the way to go if you&rsquo;re into MATLAB. In Python, there are more options: At least PICOS and CVXPY have kronecker product, partial trace and transpose implemented (PICOS was a first on this). In Julia, Convex.jl has them, and it is in many ways similar to the Python options.</p>
+<p>Another thing to keep an eye on is that some of these modelling systems are specialised for some types of optimisation problems (e.g. cone programming), while others are more general (JuMP.jl). On the bright side, specialised systems will do some checking on your formulation, raise warnings if you mess something up, and are usually a bit higher-level. On the other hand, all these features induce some overhead, so for enormous programs you might want to go a bit lower-level.</p>
+<p>(<strong>Note:</strong> If you have some sizeable programs to solve and neither of the options above can deal with it, you might go for Julia with JuMP.jl (it&rsquo;s memory footprint is <em>way</em> smaller than Convex.jl, for instance). Even though it doesn&rsquo;t have complex number support yet, you can do some patchworking with <a href="https://github.com/jump-dev/ComplexOptInterface.jl" target="_blank" rel="noopener"><em>ComplexOptInterface.jl</em></a>, and then reuse Convex.jl implementation of partial trace and partial transpose. Take a look at the Schmidt number computation later on to see an example.)</p>
+<h2 id="entanglement-via-ppt-criterion-mathematica">Entanglement via PPT criterion (Mathematica)</h2>
+<p>Any bipartite separable state $\rho$ can be written as</p>
+$$
+\rho = \sum_i p_i \rho_A^i \otimes \rho_B^i
+.
+$$<p>Taking the partial transpose in any of the subsystems (e.g. in the second), we get</p>
+$$
+(I \otimes T)\rho = \sum_i p_i \rho_A^i \otimes (\rho_B^i)^\intercal
+$$<p>Because the eigenvalues of the tensor product is the product of eigenvalues, and because transposition leaves $\sigma(\rho_B^i)$ unchanged, then the spectrum of $\rho$ and $(I \otimes T)\rho$ are the same. Moreover, we know that all eigenvalues of $\rho$ are nonnegative. This implies that if $\rho^{\intercal_B}$ has a negative eigenvalue, then $\rho$ is entangled. (The same is valid for $\rho^{\intercal_A}$, since it is equal to $(\rho^{\intercal_B})^\intercal$.</p>
+<p>This was first observed in this paper <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.77.1413" target="_blank" rel="noopener">Peres’ “Separability criterion for density matrices”</a> and soon thereafter shown to be a sufficient criterion for $2 \times 2$ and $2 \times 3$ systems in the <a href="https://www.sciencedirect.com/science/article/pii/S0375960196007062?via%3Dihub" target="_blank" rel="noopener">Horodeckis’ “Separability of mixed states: necessary and sufficient conditions”</a>.</p>
+<p>Naturally, the PPT criterion can be tested in a very simple manner, without the need for any optimization. However, it is still useful to notice that enforcing $\rho \geq 0$ is a constraint compatible with SDPs, thus we can optimize all sorts of functions over the set of PPT entangled (or separable/bound entangled) states.</p>
+<p>One simple application of SDPs is to take a parametrized state, such as the $2$-qubits isotropic state</p>
+$$
+\rho = \alpha \ket{\Psi^+}\bra{\Psi^+} + (1 - \alpha) \frac{I_4}{4}
+$$<p>and search for the highest visibility $\alpha$ such that is it still separable. Because the PPT criterion is necessary and sufficient for $2 \times 2$ states, the solution will give us exactly the separable/entangled transition.</p>
+<p>I wrote a solution to this in Mathematica, together with a slightly more interesting problem, in <a href="/PPT.nb">this .nb</a>.</p>
+<h2 id="joint-measurability-robustness-julia--convexjl">Joint measurability robustness (Julia + Convex.jl)</h2>
+<p>Quantum measurements can be incompatible. Among several definitions, one of clear operation meaning is the one of joint measurability: Two measurements $A$ and $B$ are jointly measurable if there exists a <strong>parent measurement</strong> $G$ such that, through classical pre- and post-processing, the statistics of $A$ and $B$ can be reproduced. Equation-wise, we want to find a set of operators</p>
+$$
+G = \{ G_{ab} \}_{a=1,b=1}^{n_A,n_B}
+$$<p>such that $\sum_{ab} G_{ab} = I$ and $G_{ab} \geq 0, \,\forall a, b$ (i.e., $G$ is a well-defined quantum measurement) and</p>
+$$
+\sum_b G_{ab} = A_a \;\;\text{ and }\;\; \sum_a G_{ab} = B_b .
+$$<p>Going one step further, we can also try to quantify <em>how</em> incompatible $A$ and $B$ are. This can be done via the <strong>incompatibility robustness</strong> (which is nicely discussed in <a href="https://arxiv.org/abs/1906.00448" target="_blank" rel="noopener">Designolle et al.’s “Incompatibility robustness of quantum measurements: a unified framework”</a>.</p>
+<p>Simplifying it a bit, what we want is to mix $A$ and $B$ with some sort of noise until they become jointly measurable. A simplest choice of noise is the random noise. So we want to maximize $\alpha$ such that</p>
+$$
+\sum_b G_{ab} = \alpha A_a + (1 - \alpha) \frac{I}{n_A} \;\text{ and } \sum_a G_{ab} = \alpha B_b + (1 - \alpha) \frac{I}{n_B}
+$$<p>Together with the PSD conditions on $G$, this is a semidefinite program. Here&rsquo;s a solution (for two measurements) using Julia + Convex.jl:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-Julia" data-lang="Julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">Convex</span><span class="p">,</span> <span class="n">SCS</span><span class="p">,</span> <span class="n">LinearAlgebra</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="s">&#34;&#34;&#34;Determines the JM robustness of measurements A and B.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">jm_robustness</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">verb</span><span class="o">::</span><span class="kt">Bool</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@assert</span> <span class="n">all</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">==</span> <span class="n">size</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">2</span><span class="o">:</span><span class="n">length</span><span class="p">(</span><span class="n">A</span><span class="p">))</span> <span class="s">&#34;Effects must have same dim.&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@assert</span> <span class="n">all</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">==</span> <span class="n">size</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">2</span><span class="o">:</span><span class="n">length</span><span class="p">(</span><span class="n">B</span><span class="p">))</span> <span class="s">&#34;Effects must have same dim.&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">dim</span><span class="p">,</span> <span class="n">na</span><span class="p">,</span> <span class="n">nb</span> <span class="o">=</span> <span class="n">size</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="mi">1</span><span class="p">),</span> <span class="n">length</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">length</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">eta</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">G</span> <span class="o">=</span> <span class="p">[</span><span class="n">HermitianSemidefinite</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">1</span><span class="o">:</span><span class="n">na</span><span class="p">,</span> <span class="n">j</span> <span class="k">in</span> <span class="mi">1</span><span class="o">:</span><span class="n">nb</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">problem</span> <span class="o">=</span> <span class="n">maximize</span><span class="p">(</span><span class="n">eta</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">problem</span><span class="o">.</span><span class="n">constraints</span> <span class="o">+=</span> <span class="n">eta</span> <span class="o">&lt;=</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">1</span><span class="o">:</span><span class="n">na</span>
+</span></span><span class="line"><span class="cl">        <span class="n">problem</span><span class="o">.</span><span class="n">constraints</span> <span class="o">+=</span> <span class="n">sum</span><span class="p">(</span><span class="n">G</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="o">:</span><span class="p">])</span> <span class="o">==</span> <span class="n">eta</span> <span class="o">*</span> <span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">eta</span><span class="p">)</span> <span class="o">*</span> <span class="n">I</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span> <span class="o">/</span> <span class="n">na</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">j</span> <span class="k">in</span> <span class="mi">1</span><span class="o">:</span><span class="n">nb</span>
+</span></span><span class="line"><span class="cl">        <span class="n">problem</span><span class="o">.</span><span class="n">constraints</span> <span class="o">+=</span> <span class="n">sum</span><span class="p">(</span><span class="n">G</span><span class="p">[</span><span class="o">:</span><span class="p">,</span><span class="n">j</span><span class="p">])</span> <span class="o">==</span> <span class="n">eta</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">eta</span><span class="p">)</span> <span class="o">*</span> <span class="n">I</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span> <span class="o">/</span> <span class="n">nb</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="n">solve!</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">SCS</span><span class="o">.</span><span class="n">Optimizer</span><span class="p">,</span> <span class="n">silent_solver</span><span class="o">=!</span><span class="n">verb</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">problem</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="s">&#34;&#34;&#34;Application: JM robustness for rank-1 proj. meas in Eq. (20) of arXiv:1906.00448&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">trigmeas_robustness</span><span class="p">(</span><span class="n">nthetas</span><span class="o">::</span><span class="kt">Integer</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sz</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="mi">0</span><span class="p">;</span> <span class="mi">0</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sx</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span> <span class="mi">1</span><span class="p">;</span> <span class="mi">1</span> <span class="mi">0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">thetas</span> <span class="o">=</span> <span class="kt">LinRange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">,</span> <span class="n">nthetas</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">robustness</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">theta</span> <span class="k">in</span> <span class="n">thetas</span>
+</span></span><span class="line"><span class="cl">        <span class="n">A</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">I</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">^</span><span class="n">a</span> <span class="o">*</span> <span class="p">(</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">sz</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">sx</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span> <span class="k">in</span> <span class="mi">0</span><span class="o">:</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">I</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">^</span><span class="n">a</span> <span class="o">*</span> <span class="p">(</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">sz</span> <span class="o">-</span> <span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">sx</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span> <span class="k">in</span> <span class="mi">0</span><span class="o">:</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="n">append!</span><span class="p">(</span><span class="n">robustness</span><span class="p">,</span> <span class="n">jm_robustness</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="nb">false</span><span class="p">)</span><span class="o">.</span><span class="n">optval</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="n">thetas</span><span class="p">,</span> <span class="n">robustness</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="s">&#34;&#34;&#34;Plot with analytical solution.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">trigmeas_robustness_plot</span><span class="p">(</span><span class="n">nthetas</span><span class="o">::</span><span class="kt">Integer</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">analytical</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>  <span class="c"># Eq. 33 in arXiv:1906.00448</span>
+</span></span><span class="line"><span class="cl">    <span class="n">t</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">trigmeas_robustness</span><span class="p">(</span><span class="n">nthetas</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">scatter</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">xaxis</span><span class="o">=</span><span class="p">(</span><span class="sa">raw</span><span class="s">&#34;$\theta$&#34;</span><span class="p">),</span> <span class="n">yaxis</span><span class="o">=</span><span class="p">(</span><span class="sa">raw</span><span class="s">&#34;$\eta$&#34;</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s">&#34;SDP&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plot!</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">analytical</span><span class="o">.</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s">&#34;JM for eq. 20 in arXiv:1906.00448&#34;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s">&#34;Analytical&#34;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></div><p>The curve below is what you get. Notice that I’ve chosen a set of measurements for which an analytical solution is known, so that you can see it exactly matched the SDP solution (as it should). For more general measurements (we can also generalize the definition to dealing with more than two measurements, as in Appendix E of the paper), optimization is the only way.</p>
+<figure><img src="/blog/quantum_info_sdps/JM.png"
+    alt="Joint measurability via SDP." width="700px"><figcaption>
+      <p>Joint measurability via SDP.</p>
+    </figcaption>
+</figure>
+
+<h2 id="violation-of-tilted-chsh-inequality-python--picos">Violation of tilted CHSH inequality (Python + PICOS)</h2>
+<p>In a nonlocality scenarios, we frequently want to find the maximum quantum violation of some Bell inequality. As we will see, this is not an SDP (our objective function will turn out to be nonlinear), but we can approximate the solution using a procedure called <strong>see-saw</strong> (or <strong>alternated optimization</strong>), which is very useful to know.</p>
+<p>Let us start from the tilted CHSH inequality, analysed in <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.108.100402" target="_blank" rel="noopener">Acín et al.’s “Randomness versus nonlocality and entanglement”</a>,</p>
+$$
+\alpha \langle A_0 \rangle + \langle A_0 B_0 \rangle + \langle A_0 B_1 \rangle + \langle A_1 B_0 \rangle - \langle A_1 B_1 \rangle \overset{C}\leq 2+\alpha \overset{Q}\leq \sqrt{8+2\alpha^2}
+$$<p>In this expression, the $C$ bound is the local bound (i.e., achievable with classical systems), and the $Q$ bound is the analytical solution for the maximum violation using quantum systems. (Of course, in general we don’t know the quantum bound for all inequalities, I just picked this example so we can compare the curve we will obtain via optimization.)</p>
+<p>Applied to quantum systems, what we want is to find the best measurements $A_0$ and $A_1$ on Alice’s side and $B_0$, $B_1$ on Bob’s side, together with the best shared quantum state $\rho_{AB}$, such that we maximize the l.h.s. of the inequality. In quantum theory, the expectation values can be written as</p>
+$$
+\langle A_i B_j \rangle =  \text{tr}(\rho_{AB} \cdot A_i \otimes B_j).
+$$<p>We can define</p>
+$$
+G \equiv \alpha A_0 \otimes I_B + A_0 \otimes B_0 + A_0 \otimes B_1 + A_1 \otimes B_0 - A_1 \otimes B_1
+$$<p>as, from linearity, write that we want to find $\max \text{tr}(G \rho_{AB})$ such that</p>
+$$
+\text{tr} \rho_{AB} = 1 \;\text{ and } \rho_{AB} \geq 0
+$$<p>and $A_i$, $B_i$ are well-defined measurements (PSD operators and sum to identity). This <strong>feasible set</strong> is totally fine for an SDP, but our objective function is not, for both the measurements and the state are variables, making the whole thing nonlinear. We can simplify it a bit by noticing that, for fixed measurements, the optimal state is the maximal eigenvector of $G$, but we are still left with $A_i \otimes B_j$ being nonlinear when both are variables. What we can do, then, is a see-saw procedure:</p>
+<ol>
+<li>Randomly sample initial measurements and take the optimal $\rho$.</li>
+<li>Optimize over Alice’s measurements while keeping Bob’s constant.</li>
+<li>Optimize over Bob’s measurements while keeping Alice’s constant.</li>
+<li>Update the optimal $\rho$</li>
+<li>Repeat from $2$ until convergence.</li>
+</ol>
+<p>On the bright side, we can get nice lower bounds for quantum violations in such way. However, because we are not just solving a single SDP anymore, we lose our global optimality guarantees. Even worse, the final result is highly dependent on how well you made your initial guess of measurements. What people usually do, then, is to run this algorithm for many different initial conditions, and take the best shot as the solution. Thus, if all you want to do if to prove some Bell inequality can be violated with quantum systems, this is a way to go, but you will in general not find the optimal violation.</p>
+<p><strong>Remark:</strong> There is a way to also approximate the quantum behaviors from the outside of the set through a hierarchy of SDPs (the NPA hierarchy). That gives upper bounds on the maximal quantum violation. If you apply a see-saw and an NPA to the same inequality and find the same number, then you can guarantee that’s the actual quantum bound.</p>
+<p>Here is an implementation of this algorithm in Python + PICOS, and the result you get for a modest number of initial settings.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">picos</span> <span class="k">as</span> <span class="nn">pc</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">kron</span><span class="p">,</span> <span class="n">eye</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">N_ROUNDS</span> <span class="o">=</span> <span class="mi">20</span>
+</span></span><span class="line"><span class="cl"><span class="n">N_STARTS</span> <span class="o">=</span> <span class="mi">70</span>
+</span></span><span class="line"><span class="cl"><span class="n">N_ALPHAS</span> <span class="o">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">&#34;mosek&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># --------------------------------------------------------------------------------------</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># These are just utilitary functions that I use to set the initial random observables.</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># The actual implementation of the see-saw procedure is below.</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># --------------------------------------------------------------------------------------</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">dag</span><span class="p">(</span><span class="n">matrix</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">matrix</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">outer</span><span class="p">(</span><span class="n">vec1</span><span class="p">,</span> <span class="n">vec2</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">    Outer product (with complex conjugation) between `vec1` and `vec2`
+</span></span></span><span class="line"><span class="cl"><span class="s2">    If `vec2` is not supplied, return outer product of `vec1` with itself
+</span></span></span><span class="line"><span class="cl"><span class="s2">    &#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">vec1</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">vec1</span> <span class="o">=</span> <span class="n">vec1</span><span class="p">[:,</span><span class="kc">None</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">vec2</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">vec2</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">vec2</span> <span class="o">=</span> <span class="n">vec2</span><span class="p">[:,</span><span class="kc">None</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">vec2</span> <span class="o">=</span> <span class="n">vec1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">vec1</span> <span class="o">@</span> <span class="n">dag</span><span class="p">(</span><span class="n">vec2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">random_unitary_haar</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">    Random unitary matrix according to Haar measure.
+</span></span></span><span class="line"><span class="cl"><span class="s2">    Ref.: https://arxiv.org/abs/math-ph/0609050v2
+</span></span></span><span class="line"><span class="cl"><span class="s2">    &#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">qr</span><span class="p">(</span><span class="n">randnz</span><span class="p">((</span><span class="n">dim</span><span class="p">,</span> <span class="n">dim</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl">    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">m</span> <span class="o">=</span> <span class="n">m</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">random_pure_state</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Generates a random pure quantum state of dimension `dim` in Haar measure.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">st</span> <span class="o">=</span> <span class="n">random_unitary_haar</span><span class="p">(</span><span class="n">dim</span><span class="p">)[:,</span><span class="mi">0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">density</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">st</span> <span class="o">=</span> <span class="n">outer</span><span class="p">(</span><span class="n">st</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">st</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">randnz</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="mi">1</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Normally distributed complex number matrix (Ginibre ensemble).&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">real</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">shape</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imag</span> <span class="o">=</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">shape</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">(</span><span class="n">real</span> <span class="o">+</span> <span class="n">imag</span><span class="p">)</span> <span class="o">*</span> <span class="n">norm</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># --------------------------------------------------------------------------</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Here starts the implementation of the actual problem.</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># --------------------------------------------------------------------------</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">random_observables</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Only works for qubit {-1,1} observables: O = Id. - |psi&gt;&lt;psi|&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">[</span><span class="n">pc</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">random_pure_state</span><span class="p">()</span> <span class="o">-</span> <span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">largest_eigenvector</span><span class="p">(</span><span class="n">oper</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">eigvals</span><span class="p">,</span> <span class="n">eigvecs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eig</span><span class="p">(</span><span class="n">oper</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">outer</span><span class="p">(</span><span class="n">eigvecs</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">eigvals</span><span class="p">)])</span>  <span class="c1"># Density matrix format.</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">inequality_operator</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">A0</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">B0</span><span class="p">,</span> <span class="n">B1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Expression must have picos variables, otherwise @ and * will get mixed up!&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">rho</span> <span class="o">*</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">A0</span> <span class="o">@</span> <span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">A0</span> <span class="o">@</span> <span class="n">B0</span> <span class="o">+</span> <span class="n">A1</span> <span class="o">@</span> <span class="n">B0</span> <span class="o">+</span> <span class="n">A0</span> <span class="o">@</span> <span class="n">B1</span> <span class="o">-</span> <span class="n">A1</span> <span class="o">@</span> <span class="n">B1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">initial_observable</span><span class="p">(</span><span class="n">alpha</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Returns the G associated to a tilted CHSH for random observables.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">A0</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">B0</span><span class="p">,</span> <span class="n">B1</span> <span class="o">=</span> <span class="n">random_observables</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">inequality_operator</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">A0</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">B0</span><span class="p">,</span> <span class="n">B1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">optimize_observables</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">X0</span><span class="p">,</span> <span class="n">X1</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Optimize the tilted CHSH over either `alice` or `bob` side.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">prob</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">Problem</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">X0</span><span class="p">,</span> <span class="n">X1</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">X0</span><span class="p">),</span> <span class="n">pc</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">X1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">O</span> <span class="o">=</span> <span class="p">[</span><span class="n">pc</span><span class="o">.</span><span class="n">HermitianVariable</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;O(</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">)&#34;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">prob</span><span class="o">.</span><span class="n">add_list_of_constraints</span><span class="p">([</span><span class="n">o</span> <span class="o">+</span> <span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">O</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">prob</span><span class="o">.</span><span class="n">add_list_of_constraints</span><span class="p">([</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">o</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">O</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">&#34;alice&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">prob</span><span class="o">.</span><span class="n">set_objective</span><span class="p">(</span><span class="s2">&#34;max&#34;</span><span class="p">,</span> <span class="n">pc</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">inequality_operator</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">O</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">O</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X0</span><span class="p">,</span> <span class="n">X1</span><span class="p">))</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">elif</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">&#34;bob&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">prob</span><span class="o">.</span><span class="n">set_objective</span><span class="p">(</span><span class="s2">&#34;max&#34;</span><span class="p">,</span> <span class="n">pc</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">inequality_operator</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">X0</span><span class="p">,</span> <span class="n">X1</span><span class="p">,</span> <span class="n">O</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">O</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">prob</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verb</span><span class="p">),</span> <span class="n">pc</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">O</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">),</span> <span class="n">pc</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="n">O</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">see_saw</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">N_ROUNDS</span><span class="o">=</span><span class="n">N_ROUNDS</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;See-saw optimization for one random initial setting.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">A0</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">B0</span><span class="p">,</span> <span class="n">B1</span> <span class="o">=</span> <span class="n">random_observables</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_ROUNDS</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">rho</span> <span class="o">=</span> <span class="n">largest_eigenvector</span><span class="p">(</span><span class="n">inequality_operator</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">A0</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">B0</span><span class="p">,</span> <span class="n">B1</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">        <span class="n">prob</span><span class="p">,</span> <span class="n">B0</span><span class="p">,</span> <span class="n">B1</span> <span class="o">=</span> <span class="n">optimize_observables</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">A0</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">&#34;bob&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">prob</span><span class="p">,</span> <span class="n">A0</span><span class="p">,</span> <span class="n">A1</span> <span class="o">=</span> <span class="n">optimize_observables</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">B0</span><span class="p">,</span> <span class="n">B1</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">&#34;alice&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">prob</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">driver</span><span class="p">(</span><span class="n">N_ALPHAS</span><span class="o">=</span><span class="n">N_ALPHAS</span><span class="p">,</span> <span class="n">N_STARTS</span><span class="o">=</span><span class="n">N_STARTS</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Runs the alg. for `N_ALPHAS` values and `N_STARTS` initial settings for each alpha.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">alphas</span><span class="p">,</span> <span class="n">optvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">N_ALPHAS</span><span class="p">),</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="n">alphas</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;</span><span class="se">\n</span><span class="s2">Computing alpha = </span><span class="si">{</span><span class="n">alpha</span><span class="si">}</span><span class="s2">.&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">best_value</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_STARTS</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">new_value</span> <span class="o">=</span> <span class="n">see_saw</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">value</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">new_value</span> <span class="o">&gt;</span> <span class="n">best_value</span><span class="p">:</span>  <span class="c1"># Take the best out of N_STARTS runs.</span>
+</span></span><span class="line"><span class="cl">                <span class="n">best_value</span> <span class="o">=</span> <span class="n">new_value</span>
+</span></span><span class="line"><span class="cl">                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;</span><span class="se">\r</span><span class="s2">   Best value = </span><span class="si">{</span><span class="n">best_value</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&#34;&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optvals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">best_value</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">alphas</span><span class="p">,</span> <span class="n">optvals</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&#34;__main__&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></span></span></code></pre></div>
+<p>To highlight the fact that global optimality is lost, I ran this for a small number of settings, so you can see we only get lower bounds (for this particular case, it is easy to get closer to the actual curve):</p>
+<figure><img src="/blog/quantum_info_sdps/achsh.png"
+    alt="Tilted CHSH violation with a see-saw procedure." width="700px"><figcaption>
+      <p>Tilted CHSH violation with a see-saw procedure.</p>
+    </figcaption>
+</figure>
+
+<h2 id="schmidt-number-certification-julia--jumpjl--complexoptinterfacejl">Schmidt number certification (Julia + JuMP.jl + ComplexOptInterface.jl)</h2>
+<p>At least in principle, the <a href="https://journals.aps.org/pra/abstract/10.1103/PhysRevA.69.022308" target="_blank" rel="noopener">DPS hierarchy</a> (if you&rsquo;re into that, you might also be interested in reading about the <a href="https://journals.aps.org/prx/abstract/10.1103/PhysRevX.11.021043" target="_blank" rel="noopener">quantum inflation technique</a> and <a href="https://arxiv.org/abs/2206.11805" target="_blank" rel="noopener">entanglement between cones</a>) can completely solve the separability problem (of course, as the experimentalists say, &ldquo;in practice the theory is different&rdquo;).</p>
+<p>In a nutshell, the arguments goes as this: If $\rho_{AB} \in \mathcal{L}(H_A \otimes H_B)$ is separable, then we can take $N$ copies of the $B$ subsystem and write
+</p>
+$$
+\Xi = \sum_i p_i \rho_A^i \otimes (\rho_B^i)^{\otimes N} .
+$$<p>So, if we pick some $N$ and find out it is impossible to write a $Q$ such that
+</p>
+$$
+\rho_{AB} = \text{tr}_{(B)_i : i \in [N] \setminus m}\left( \Xi \right) , \forall m
+$$<p>this means $\rho_{AB}$ is entangled.</p>
+<p>In the paper, they prove this hierarchy is also complete, in the sense that a symmetric extension to any order $N$ exists if and only if $\rho_{AB}$ is separable. Of course, in practice, we can only go so high on $N$, and not very: Take a look at the dimension of the resulting operator&hellip; To mitigate that, in the paper they also argue that symmetric extensions live in $\text{Sym}_N(\mathcal{L}(H))$, which is actually only of dimension</p>
+$$
+d_{\text{Sym}_N} = \text{binomial}(d_B + N - 1, N) .
+$$<p>This means we can actually go reasonably far in the hierarchy, which is quite cool. What is even cooler is that we can use an extra piece of information to transform this into not only an entanglement certificate, but also a <a href="https://journals.aps.org/pra/abstract/10.1103/PhysRevA.61.040301" target="_blank" rel="noopener"><em>Schmidt number</em></a> lower-bound certificate.</p>
+<p>The key fact comes (to the best of my knowledge) from <a href="https://arxiv.org/abs/quant-ph/0401118" target="_blank" rel="noopener">this paper about optimizing Schimdt number witnesses</a> (more recently, the same observation was made in <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.124.200502" target="_blank" rel="noopener">this other paper about faithful entanglement</a>): Any pure state $\ket{\psi} = \sum_{i=1}^k \eta_i \ket{\alpha_A, \beta_B}$ can be expressed as</p>
+$$\ket{\psi} = \Pi^\dag_k \left( \ket{\alpha^\prime_{AA^\prime}} \otimes \ket{\beta^\prime_{B^\prime B}} \right),$$<p>i.e., as a separable (unnormalised) operator w.r.t. the $AA^\prime / B^\prime B$ partition in a &ldquo;lifted&rdquo; space. Here, $\Pi_k = \eye_A \otimes \sum_{i=0}^k \ket{ii}_{A^\prime B^\prime} \otimes \eye_B$ is something like an &ldquo;entangling projection&rdquo; between the primed subsystems.</p>
+<p>In practical terms, this means that any $\rho_{AB}$ with Schmidt number $k$ (or less) can be mapped to a trace-$k$ separable operator. So, we might as well check if the $B^\prime B$ can be symmetrically extended to some order $N$. If it cannot, this means $\rho_{AB}$ has Schmidt number larger than the $k$ we tried.</p>
+<p>If we want to precisely determine $k$, we end up with a <em>double</em> hierarchy (on both the Schmidt number and the extension order). On top of that, we also significantly increase the Hilbert space dimension, since we have to add two $k$-dimensional subsystems (the primed ones). Obviously, then, we cannot go very far with this, but it works OK for some cases (up to local dimension $5$ I can test $k > 2$ of a GHZ state on a decent computer.)</p>
+<p>The full implementation of this one requires some utility functions (e.g., to project onto the symmetric subspace etc.), but the main routine goes as follows:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">JuMP</span><span class="p">,</span> <span class="n">ComplexOptInterface</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">include</span><span class="p">(</span><span class="s">&#34;BosonicSymmetry.jl&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">include</span><span class="p">(</span><span class="s">&#34;Utils.jl&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="s">&#34;&#34;&#34;Maximum visibility (w.r.t. random noise) s.t. the DPS criterion is certified.
+</span></span></span><span class="line"><span class="cl"><span class="s">An objective value of 1 means feasibility (unconclusive), and &lt; 1 means entanglement.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">maximally_mixed_distance</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">local_dim</span><span class="p">,</span> <span class="n">sn</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">::</span><span class="kt">Integer</span><span class="o">=</span><span class="mi">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">                                  <span class="n">ppt</span><span class="o">::</span><span class="kt">Bool</span><span class="o">=</span><span class="nb">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                  <span class="n">solver</span><span class="o">=</span><span class="n">SCS</span><span class="o">.</span><span class="n">Optimizer</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                  <span class="n">params</span><span class="o">=</span><span class="nb">nothing</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                  <span class="n">precision</span><span class="o">=</span><span class="s">&#34;default&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="c"># Constants</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dim</span> <span class="o">=</span> <span class="n">size</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">noise</span> <span class="o">=</span> <span class="n">eye</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span> <span class="o">/</span> <span class="n">dim</span>
+</span></span><span class="line"><span class="cl">    <span class="n">aux_dim</span> <span class="o">=</span> <span class="n">local_dim</span> <span class="o">*</span> <span class="n">sn</span> <span class="c"># Dimension with auxiliary spaces A&#39;B&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dims</span> <span class="o">=</span> <span class="n">repeat</span><span class="p">([</span><span class="n">aux_dim</span><span class="p">],</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="c"># AA&#39; dim. + `n` copies of BB&#39;.</span>
+</span></span><span class="line"><span class="cl">    <span class="n">P</span> <span class="o">=</span> <span class="n">kron</span><span class="p">(</span><span class="n">eye</span><span class="p">(</span><span class="n">aux_dim</span><span class="p">),</span> <span class="n">symmetric_projection</span><span class="p">(</span><span class="n">aux_dim</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="c"># Bosonic subspace projector.</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Qdim</span> <span class="o">=</span> <span class="n">aux_dim</span> <span class="o">*</span> <span class="n">binomial</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">aux_dim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">aux_dim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c"># Dim. extension w/ bosonic symmetries.</span>
+</span></span><span class="line"><span class="cl">    <span class="n">entangling</span> <span class="o">=</span> <span class="n">kron</span><span class="p">(</span><span class="n">eye</span><span class="p">(</span><span class="n">local_dim</span><span class="p">),</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">sn</span><span class="p">)</span> <span class="o">.*</span> <span class="n">ghz</span><span class="p">(</span><span class="n">sn</span><span class="p">,</span> <span class="n">ket</span><span class="o">=</span><span class="nb">true</span><span class="p">),</span> <span class="n">eye</span><span class="p">(</span><span class="n">local_dim</span><span class="p">))</span> <span class="c"># Entangling between A&#39; and B&#39;.</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">problem</span> <span class="o">=</span> <span class="n">setsolver</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="n">precision</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="c"># Optimization variables</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@variable</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">vis</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Q</span> <span class="o">=</span> <span class="nd">@variable</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="o">:</span><span class="n">Qdim</span><span class="p">,</span> <span class="mi">1</span><span class="o">:</span><span class="n">Qdim</span><span class="p">]</span> <span class="k">in</span> <span class="n">ComplexOptInterface</span><span class="o">.</span><span class="n">HermitianPSDCone</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c"># Constraints</span>
+</span></span><span class="line"><span class="cl">    <span class="n">noisy_state</span> <span class="o">=</span> <span class="n">vis</span> <span class="o">*</span> <span class="n">state</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">vis</span><span class="p">)</span> <span class="o">*</span> <span class="n">noise</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@expression</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">lifted</span><span class="p">,</span> <span class="p">(</span><span class="n">P</span> <span class="o">*</span> <span class="n">Q</span><span class="p">)</span> <span class="o">*</span> <span class="n">P</span><span class="o">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@expression</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">reduced</span><span class="p">,</span> <span class="n">ptrace</span><span class="p">(</span><span class="n">lifted</span><span class="p">,</span> <span class="n">dims</span><span class="p">,</span> <span class="n">collect</span><span class="p">(</span><span class="mi">3</span><span class="o">:</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@constraint</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">noisy_state</span> <span class="o">.==</span> <span class="n">entangling</span><span class="o">&#39;</span> <span class="o">*</span> <span class="n">reduced</span> <span class="o">*</span> <span class="n">entangling</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@constraint</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">tr</span><span class="p">(</span><span class="n">reduced</span><span class="p">)</span> <span class="o">==</span> <span class="n">sn</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">ppt</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ssys</span> <span class="o">=</span> <span class="kt">Int</span><span class="o">.</span><span class="p">(</span><span class="mi">1</span><span class="o">:</span><span class="n">ceil</span><span class="p">(</span><span class="n">n</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ispsd</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">ptranspose</span><span class="p">(</span><span class="n">lifted</span><span class="p">,</span> <span class="n">dims</span><span class="p">,</span> <span class="n">ssys</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c"># Solution</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@objective</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">Max</span><span class="p">,</span> <span class="n">vis</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">optimize!</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nd">@show</span> <span class="n">solution_summary</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">problem</span><span class="p">,</span> <span class="n">Q</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span></span></span></code></pre></div>
+<p>You can find the full thing <a href="https://github.com/cgois/schmidt_number/blob/main/SchmidtNumber.jl" target="_blank" rel="noopener">here</a>.</p>
+
+      </div>
+
+      
+  <time class="mt-12 mb-8 block text-xs text-gray-500 ltr:text-right rtl:text-left dark:text-gray-400" datetime="2022-08-08T16:01:30.000Z">
+    <span>Last updated on</span>
+    Aug 8, 2022</time>
+
+      <div class="container mx-auto prose prose-slate lg:prose-xl dark:prose-invert mt-5">
+        
+        <div class="max-w-prose print:hidden">
+  
+  
+
+  
+<div class="flex justify-center">
+  
+  <a class="no-underline bg-primary-100 hover:bg-primary-300 text-primary-800 text-xs font-medium mr-2 px-2.5 py-0.5 lg:px-5 lg:py-2 rounded dark:bg-primary-900 dark:hover:bg-primary-700 dark:text-primary-300" href="/tags/optimization/">Optimization</a>
+  
+  <a class="no-underline bg-primary-100 hover:bg-primary-300 text-primary-800 text-xs font-medium mr-2 px-2.5 py-0.5 lg:px-5 lg:py-2 rounded dark:bg-primary-900 dark:hover:bg-primary-700 dark:text-primary-300" href="/tags/joint-measurability/">Joint Measurability</a>
+  
+  <a class="no-underline bg-primary-100 hover:bg-primary-300 text-primary-800 text-xs font-medium mr-2 px-2.5 py-0.5 lg:px-5 lg:py-2 rounded dark:bg-primary-900 dark:hover:bg-primary-700 dark:text-primary-300" href="/tags/entanglement/">Entanglement</a>
+  
+  <a class="no-underline bg-primary-100 hover:bg-primary-300 text-primary-800 text-xs font-medium mr-2 px-2.5 py-0.5 lg:px-5 lg:py-2 rounded dark:bg-primary-900 dark:hover:bg-primary-700 dark:text-primary-300" href="/tags/bell-inequalities/">Bell Inequalities</a>
+  
+</div>
+
+
+  
+<section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+  
+
+  
+  
+  
+  
+  
+  
+  <a
+    target="_blank" rel="noopener"
+    class="m-1 rounded-md bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral-300 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+    href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fexample.com%2Fblog%2Fquantum_info_sdps%2F&amp;text=Semidefinite&#43;programming&#43;in&#43;quantum&#43;information"
+    title="X"
+    aria-label="X"
+    id="share-link-x"
+  >
+    <svg style="height: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>
+  </a>
+  
+
+  
+  
+  
+  
+  
+  
+  <a
+    target="_blank" rel="noopener"
+    class="m-1 rounded-md bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral-300 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+    href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fexample.com%2Fblog%2Fquantum_info_sdps%2F&amp;t=Semidefinite&#43;programming&#43;in&#43;quantum&#43;information"
+    title="Facebook"
+    aria-label="Facebook"
+    id="share-link-facebook"
+  >
+    <svg style="height: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+  </a>
+  
+
+  
+  
+  
+  
+  
+  
+    
+  
+  <a
+    target="_blank" rel="noopener"
+    class="m-1 rounded-md bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral-300 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+    href="mailto:?subject=Semidefinite%20programming%20in%20quantum%20information&amp;body=https%3A%2F%2Fexample.com%2Fblog%2Fquantum_info_sdps%2F"
+    title="Email"
+    aria-label="Email"
+    id="share-link-email"
+  >
+    <svg style="height: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M16.5 12a4.5 4.5 0 1 1-9 0a4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25"/></svg>
+  </a>
+  
+
+  
+  
+  
+  
+  
+  
+  <a
+    target="_blank" rel="noopener"
+    class="m-1 rounded-md bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral-300 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+    href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fexample.com%2Fblog%2Fquantum_info_sdps%2F&amp;title=Semidefinite&#43;programming&#43;in&#43;quantum&#43;information"
+    title="LinkedIn"
+    aria-label="LinkedIn"
+    id="share-link-linkedin"
+  >
+    <svg style="height: 1em;" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512"><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+  </a>
+  
+
+  
+  
+  
+  
+  
+  
+  <a
+    target="_blank" rel="noopener"
+    class="m-1 rounded-md bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral-300 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+    href="whatsapp://send?text=Semidefinite&#43;programming&#43;in&#43;quantum&#43;information%20https%3A%2F%2Fexample.com%2Fblog%2Fquantum_info_sdps%2F"
+    title="WhatsApp"
+    aria-label="WhatsApp"
+    id="share-link-whatsapp"
+  >
+    <svg style="height: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="m187.58 144.84-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40 88.1 88.1 0 0 0 88 88 40 40 0 0 0 40-40 8 8 0 0 0-4.42-7.16ZM152 176a72.08 72.08 0 0 1-72-72 24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51 56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.61-9.74 23 11.48A24 24 0 0 1 152 176ZM128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24Zm0 192a87.87 87.87 0 0 1-44.06-11.81 8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216Z"/></svg>
+  </a>
+  
+</section>
+
+
+  
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+  
+  
+    
+  
+  
+  
+
+<div class="flex pt-12 pb-4">
+  
+    
+    
+    
+    <img
+      class="mr-4 h-24 w-24 rounded-full"
+      srcset="/authors/carlos-de-gois/avatar_hu_4925defff95d99bd.webp 96w, /authors/carlos-de-gois/avatar_hu_2bd670c548144ac6.webp 192w, /authors/carlos-de-gois/avatar_hu_db9dae51182767ed.webp 288w, /authors/carlos-de-gois/avatar_hu_83c4b66eabff069e.webp 384w"
+      sizes="96px"
+      src="/authors/carlos-de-gois/avatar_hu_4925defff95d99bd.webp"
+      width="96"
+      height="96"
+      alt="Carlos de Gois"
+      loading="lazy"
+      />
+  
+  <div class="place-self-center">
+    <div class="text-[0.6rem] uppercase leading-3 text-neutral-500 dark:text-neutral-400">
+      Authors
+    </div>
+    <div class="font-semibold leading-6 text-neutral-800 dark:text-neutral-300">
+      <span class="inline-block">
+        <a href="https://example.com/" class="no-underline">
+        Carlos de Gois
+        </a>
+      </span><span class="text-sm font-normal text-gray-600 dark:text-gray-400 ml-1 inline-block">(he/him)</span></div>
+
+    
+    <div class="text-sm font-bold text-neutral-700 dark:text-neutral-300">
+    Postdoc
+    </div>
+    
+
+
+    
+
+    <div class="text-2xl sm:text-lg pt-1">
+
+      
+<div class="flex flex-wrap text-neutral-500 dark:text-neutral-300">
+  
+    
+    
+    
+    
+    <a
+      class="pr-2 transition-transform hover:scale-125 hover:text-primary-700 dark:hover:text-primary-400"
+      style="will-change:transform;"
+      href="mailto:carlos.belini-de-gois@inria.fr"
+      
+      aria-label="At-Symbol"
+    ><svg style="height: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M16.5 12a4.5 4.5 0 1 1-9 0a4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25"/></svg></a>
+  
+    
+    
+    
+    
+      
+    
+    <a
+      class="pr-2 transition-transform hover:scale-125 hover:text-primary-700 dark:hover:text-primary-400"
+      style="will-change:transform;"
+      href="https://github.com/cgois"
+      target="_blank" rel="noopener" rel="me noopener noreferrer"
+      aria-label="Brands/Github"
+    ><svg style="height: 1em;" fill="currentColor" viewBox="3 3 18 18"><path d="M12 3C7.0275 3 3 7.12937 3 12.2276C3 16.3109 5.57625 19.7597 9.15374 20.9824C9.60374 21.0631 9.77249 20.7863 9.77249 20.5441C9.77249 20.3249 9.76125 19.5982 9.76125 18.8254C7.5 19.2522 6.915 18.2602 6.735 17.7412C6.63375 17.4759 6.19499 16.6569 5.8125 16.4378C5.4975 16.2647 5.0475 15.838 5.80124 15.8264C6.51 15.8149 7.01625 16.4954 7.18499 16.7723C7.99499 18.1679 9.28875 17.7758 9.80625 17.5335C9.885 16.9337 10.1212 16.53 10.38 16.2993C8.3775 16.0687 6.285 15.2728 6.285 11.7432C6.285 10.7397 6.63375 9.9092 7.20749 9.26326C7.1175 9.03257 6.8025 8.08674 7.2975 6.81794C7.2975 6.81794 8.05125 6.57571 9.77249 7.76377C10.4925 7.55615 11.2575 7.45234 12.0225 7.45234C12.7875 7.45234 13.5525 7.55615 14.2725 7.76377C15.9937 6.56418 16.7475 6.81794 16.7475 6.81794C17.2424 8.08674 16.9275 9.03257 16.8375 9.26326C17.4113 9.9092 17.76 10.7281 17.76 11.7432C17.76 15.2843 15.6563 16.0687 13.6537 16.2993C13.98 16.5877 14.2613 17.1414 14.2613 18.0065C14.2613 19.2407 14.25 20.2326 14.25 20.5441C14.25 20.7863 14.4188 21.0746 14.8688 20.9824C16.6554 20.364 18.2079 19.1866 19.3078 17.6162C20.4077 16.0457 20.9995 14.1611 21 12.2276C21 7.12937 16.9725 3 12 3Z"></path></svg></a>
+  
+    
+    
+    
+    
+      
+    
+    <a
+      class="pr-2 transition-transform hover:scale-125 hover:text-primary-700 dark:hover:text-primary-400"
+      style="will-change:transform;"
+      href="https://scholar.google.com/citations?user=gAc5ldUAAAAJ"
+      target="_blank" rel="noopener" rel="me noopener noreferrer"
+      aria-label="Academicons/Google-Scholar"
+    ><svg style="height: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M343.759 106.662V79.43L363.524 64h-213.89L20.476 176.274h85.656a82.339 82.339 0 0 0-.219 6.225c0 20.845 7.22 38.087 21.672 51.861c14.453 13.797 32.252 20.648 53.327 20.648c4.923 0 9.75-.368 14.438-1.024c-2.907 6.5-4.374 12.523-4.374 18.142c0 9.875 4.499 20.43 13.467 31.642c-39.234 2.67-68.061 9.732-86.437 21.163c-10.531 6.5-19 14.704-25.39 24.531c-6.391 9.9-9.578 20.515-9.578 31.962c0 9.648 2.062 18.336 6.219 26.062c4.156 7.726 9.578 14.07 16.312 18.984c6.718 4.968 14.469 9.101 23.219 12.469c8.734 3.344 17.406 5.718 26.061 7.062A167.052 167.052 0 0 0 180.555 448c13.469 0 26.953-1.734 40.547-5.187c13.562-3.485 26.28-8.642 38.171-15.493c11.86-6.805 21.515-16.086 28.922-27.718c7.39-11.68 11.094-24.805 11.094-39.336c0-11.016-2.25-21.039-6.75-30.14c-4.468-9.073-9.938-16.542-16.452-22.345c-6.501-5.813-13-11.155-19.516-15.968c-6.5-4.845-12-9.75-16.468-14.813c-4.485-5.046-6.735-10.054-6.735-14.984c0-4.921 1.734-9.672 5.216-14.265c3.455-4.61 7.674-9.048 12.61-13.306c4.937-4.25 9.875-8.968 14.796-14.133c4.922-5.147 9.141-11.827 12.61-20.008c3.485-8.18 5.203-17.445 5.203-27.757c0-13.453-2.547-24.46-7.547-33.314c-.594-1.022-1.218-1.803-1.875-3.022l56.907-46.672v17.119c-7.393.93-6.624 5.345-6.624 10.635V245.96c0 5.958 4.875 10.834 10.834 10.834h3.989c5.958 0 10.833-4.875 10.833-10.834V117.293c0-5.277.778-9.688-6.561-10.63zm-107.36 222.48c1.14.75 3.704 2.78 7.718 6.038c4.05 3.243 6.797 5.695 8.266 7.414a443.553 443.553 0 0 1 6.376 7.547c2.813 3.375 4.718 6.304 5.718 8.734c1 2.477 2.016 5.461 3.047 8.946a38.27 38.27 0 0 1 1.485 10.562c0 17.048-6.564 29.68-19.656 37.859c-13.125 8.18-28.767 12.274-46.938 12.274c-9.187 0-18.203-1.093-27.063-3.196c-8.843-2.116-17.311-5.336-25.39-9.601c-8.078-4.258-14.577-10.204-19.5-17.797c-4.938-7.64-7.407-16.415-7.407-26.25c0-10.32 2.797-19.29 8.422-26.906c5.594-7.625 12.938-13.391 22.032-17.315c9.063-3.946 18.25-6.742 27.562-8.398a157.865 157.865 0 0 1 28.438-2.555c4.47 0 7.936.25 10.405.696c.455.219 3.032 2.07 7.735 5.563c4.704 3.462 7.625 5.595 8.75 6.384zm-3.359-100.579c-7.406 8.86-17.734 13.288-30.953 13.288c-11.86 0-22.298-4.764-31.266-14.312c-9-9.523-15.422-20.328-19.344-32.43c-3.937-12.109-5.906-23.984-5.906-35.648c0-13.694 3.596-25.352 10.781-34.976c7.187-9.65 17.5-14.485 30.938-14.485c11.875 0 22.374 5.038 31.437 15.157c9.094 10.085 15.61 21.413 19.517 33.968c3.922 12.54 5.873 24.53 5.873 35.984c0 13.446-3.702 24.61-11.076 33.454z"/></svg></a>
+  
+    
+    
+    
+    
+      
+    
+    <a
+      class="pr-2 transition-transform hover:scale-125 hover:text-primary-700 dark:hover:text-primary-400"
+      style="will-change:transform;"
+      href="https://orcid.org/0000-0001-9377-4168"
+      target="_blank" rel="noopener" rel="me noopener noreferrer"
+      aria-label="Academicons/Orcid"
+    ><svg style="height: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M336.62 194.538c-7.13-3.328-13.866-5.56-20.253-6.614c-6.365-1.095-16.574-1.612-30.71-1.612h-36.704v152.747h37.634c14.673 0 26.081-1.013 34.224-3.017c8.142-2.004 14.921-4.526 20.356-7.626a69.448 69.448 0 0 0 14.942-11.388c14.488-14.714 21.742-33.273 21.742-55.717c0-22.052-7.44-40.052-22.341-53.982c-5.498-5.166-11.822-9.444-18.89-12.793zM256 8C119.022 8 8 119.042 8 256s111.022 248 248 248s248-111.042 248-248S392.978 8 256 8Zm-82.336 357.513h-29.389V160.148h29.389zM158.95 138.696c-11.14 0-20.213-9.01-20.213-20.212c0-11.118 9.052-20.191 20.213-20.191c11.18 0 20.232 9.052 20.232 20.191a20.194 20.194 0 0 1-20.232 20.212zm241.386 163.597c-5.29 12.545-12.834 23.581-22.65 33.088c-9.982 9.837-21.597 17.194-34.844 22.196c-7.75 3.017-14.839 5.063-21.307 6.117c-6.49 1.013-18.828 1.509-37.076 1.509h-64.956V160.148h69.233c27.962 0 50.034 4.154 66.32 12.545c16.265 8.37 29.181 20.728 38.792 36.972c9.61 16.265 14.425 34.018 14.425 53.196c.023 13.765-2.666 26.908-7.936 39.432z"/></svg></a>
+  
+</div>
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+  
+  
+    
+    
+    
+      
+      
+    
+<div class="pt-1 no-prose w-full">
+  <hr class="border-dotted border-neutral-300 dark:border-neutral-600" />
+  <div class="flex flex-col md:flex-row flex-nowrap justify-between gap-5 pt-2">
+    <div class="">
+      
+    </div>
+    <div class="">
+      
+        <a class="group flex text-right no-underline" href="/blog/cvx_vs_picos/">
+          <span class="flex flex-col">
+            <span
+              class="mt-[0.1rem] leading-6 group-hover:underline group-hover:decoration-primary-500"
+            >CVXPY vs. PICOS: performance comparison for linear programs</span
+            >
+            <span class="mt-[0.1rem] text-xs text-neutral-500 dark:text-neutral-400">
+              
+                Jan 10, 2021
+              
+            </span>
+          </span>
+          <span
+            class="mt-[-0.3rem] ms-2 text-neutral-700 transition-transform group-hover:-translate-x-[2px] group-hover:text-primary-600 dark:text-neutral dark:group-hover:text-primary-400"
+          ><span class="ltr:inline">&rarr;</span></span>
+        </a>
+      
+    </div>
+  </div>
+</div>
+
+
+
+  
+
+
+  
+
+
+
+</div>
+
+      </div>
+
+    </main>
+  </article>
+</div>
+
+    </div>
+    <div class="page-footer">
+      <footer class="container mx-auto flex flex-col justify-items-center text-sm leading-6 mt-24 mb-4 text-slate-700 dark:text-slate-200">
+
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  
+    
+    
+      
+      
+        
+        
+      
+    
+
+    </footer>
+
+    </div>
+
+    
+    
+
+
+<div id="hb-notification-container" class="fixed top-20 right-4 z-[9999] pointer-events-none" aria-live="polite" aria-atomic="true"></div>
+
+
+    
+    
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+    
+    
+    
+  </body>
+</html>
