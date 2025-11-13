@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Publications | Hugo Academic CV Theme</title>
+    <link>http://localhost:1313/publications-copy/</link>
+      <atom:link href="http://localhost:1313/publications-copy/index.xml" rel="self" type="application/rss+xml" />
+    <description>Publications</description>
+    <generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Wed, 01 Oct 2025 00:00:00 +0000</lastBuildDate>
+    <image>
+      <url>http://localhost:1313/media/icon_hu_982c5d63a71b2961.png</url>
+      <title>Publications</title>
+      <link>http://localhost:1313/publications-copy/</link>
+    </image>
+    
+    <item>
+      <title>Can outcome communication explain Bell nonlocality?</title>
+      <link>http://localhost:1313/publications-copy/vieira-can-2025/</link>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/vieira-can-2025/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Optimal Overlapping Tomography</title>
+      <link>http://localhost:1313/publications-copy/hansenne-optimal-2025/</link>
+      <pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/hansenne-optimal-2025/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Certifying quantum states and their properties through correlations, communication and tomography</title>
+      <link>http://localhost:1313/publications-copy/de-gois-certifying-2025/</link>
+      <pubDate>Wed, 01 Jan 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/de-gois-certifying-2025/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>User-friendly confidence regions for quantum state tomography</title>
+      <link>http://localhost:1313/publications-copy/de-gois-user-friendly-2024/</link>
+      <pubDate>Sat, 01 Jun 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/de-gois-user-friendly-2024/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Interplays between classical and quantum entanglement-assisted communication scenarios</title>
+      <link>http://localhost:1313/publications-copy/vieira-interplays-2023/</link>
+      <pubDate>Wed, 01 Nov 2023 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/vieira-interplays-2023/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Complete Hierarchy for High-Dimensional Steering Certification</title>
+      <link>http://localhost:1313/publications-copy/de-gois-complete-2023/</link>
+      <pubDate>Sat, 01 Jul 2023 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/de-gois-complete-2023/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Uncertainty relations from graph theory</title>
+      <link>http://localhost:1313/publications-copy/de-gois-uncertainty-2023/</link>
+      <pubDate>Thu, 01 Jun 2023 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/de-gois-uncertainty-2023/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>General Method for Classicality Certification in the Prepare and Measure Scenario</title>
+      <link>http://localhost:1313/publications-copy/de-gois-general-2021/</link>
+      <pubDate>Thu, 01 Jul 2021 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/de-gois-general-2021/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Semi-device-independent certification of entanglement in superdense coding</title>
+      <link>http://localhost:1313/publications-copy/moreno-semi-device-independent-2021/</link>
+      <pubDate>Mon, 01 Feb 2021 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/moreno-semi-device-independent-2021/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Classicality and dense coding in the prepare and measure scenario</title>
+      <link>http://localhost:1313/publications-copy/de-gois-classicality-2021/</link>
+      <pubDate>Fri, 01 Jan 2021 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications-copy/de-gois-classicality-2021/</guid>
+      <description></description>
+    </item>
+    
+  </channel>
+</rss>

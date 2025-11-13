@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Manuscript | Hugo Academic CV Theme</title>
+    <link>https://example.com/publication_types/manuscript/</link>
+      <atom:link href="https://example.com/publication_types/manuscript/index.xml" rel="self" type="application/rss+xml" />
+    <description>Manuscript</description>
+    <generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Wed, 01 Oct 2025 00:00:00 +0000</lastBuildDate>
+    <image>
+      <url>https://example.com/media/icon_hu_982c5d63a71b2961.png</url>
+      <title>Manuscript</title>
+      <link>https://example.com/publication_types/manuscript/</link>
+    </image>
+    
+    <item>
+      <title>Can outcome communication explain Bell nonlocality?</title>
+      <link>https://example.com/publications/vieira-can-2025/</link>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 +0000</pubDate>
+      <guid>https://example.com/publications/vieira-can-2025/</guid>
+      <description></description>
+    </item>
+    
+  </channel>
+</rss>
