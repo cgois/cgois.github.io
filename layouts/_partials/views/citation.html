@@ -1,22 +1,37 @@
 {{ $item := .item }}
 {{ $has_attachments := partial "functions/has_attachments" $item }}
 
-<div class="pub-list-item view-citation" style="margin-bottom: 1rem">
+{{/* Local override: title first (linked to the paper itself: journal DOI, else arXiv/repository URL),
+     then authors, then venue details + year, then the URL/CITE/DOI buttons. */}}
+{{ $href := "" }}
+{{ range first 1 ($item.Params.links | default slice) }}{{ $href = .url }}{{ end }}
+{{ with $item.Params.doi }}
+  {{ if or (not (hasPrefix . "10.48550/")) (not $href) }}{{ $href = printf "https://doi.org/%s" . }}{{ end }}
+{{ end }}
+
+<div class="pub-list-item view-citation pub-entry">
   <i class="far fa-file-alt pub-icon" aria-hidden="true"></i>
 
   {{/* APA Style */}}
   {{ if eq (site.Params.publications.citation_style | default "apa") "apa" }}
 
-  {{/* Local override: "Authors. Title. Venue details (Year)." e.g. "Phys. Rev. Lett. 135, 060801 (2025)" or "arXiv:2510.12886 (2025)" */}}
-  <span class="article-metadata li-cite-author">
+  <div class="pub-title">
+    {{- if $href -}}
+      <a href="{{ $href }}" target="_blank" rel="noopener">{{ $item.Title }}</a>
+    {{- else -}}
+      {{ $item.Title }}
+    {{- end -}}
+  </div>
+  <div class="pub-authors article-metadata li-cite-author">
     {{- partial "page_metadata_authors" $item -}}
-  </span>.
-  <a href="{{ $item.RelPermalink }}" class="underline">{{ $item.Title }}</a>{{ if not (findRE `[.?!]$` $item.Title) }}.{{ end }}
-  {{ with ($item.Params.publication_short | default $item.Params.publication) }}{{ . | markdownify }} {{ end -}}
-  ({{- $item.Date.Format "2006" -}}).
+  </div>
+  <div class="pub-venue">
+    {{ with ($item.Params.publication_short | default $item.Params.publication) }}{{ . | markdownify }} {{ end -}}
+    ({{- $item.Date.Format "2006" -}})
+  </div>
 
   {{ if $has_attachments }}
-  <div class="flex flex-wrap space-x-3">
+  <div class="pub-links flex flex-wrap space-x-3">
     {{ partial "page_links" (dict "page" $item "is_list" 1) }}
   </div>
   {{ end }}
