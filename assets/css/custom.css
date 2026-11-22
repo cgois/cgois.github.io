@@ -110,15 +110,13 @@ html.dark body {
 /* Publication entries: title first and prominent, then authors, then venue */
 .pub-entry { margin-bottom: 1.4rem; }
 .pub-entry:last-child { margin-bottom: 0; }
-.pub-title { font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: rgb(17 24 39); }
+.pub-title { font-size: 1.02rem; font-weight: 400; line-height: 1.35; color: rgb(17 24 39); }
 .dark .pub-title { color: rgb(243 244 246); }
 .pub-title a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: color .15s, background-size .2s; }
 .pub-title a:hover { color: rgb(79 70 229); background-size: 100% 1px; }
 .dark .pub-title a:hover { color: rgb(165 180 252); }
 .pub-authors { font-size: .9rem; line-height: 1.45; margin-top: .2rem; color: rgb(75 85 99); }
 .dark .pub-authors { color: rgb(170 177 189); }
-.pub-authors .font-bold, .pub-authors .font-bold a { color: rgb(17 24 39); }
-.dark .pub-authors .font-bold, .dark .pub-authors .font-bold a { color: rgb(243 244 246); }
 .pub-authors a { text-decoration: none; }
 .pub-venue { font-size: .85rem; line-height: 1.4; margin-top: .1rem; color: rgb(107 114 128); }
 .dark .pub-venue { color: rgb(148 155 168); }

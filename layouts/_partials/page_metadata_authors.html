@@ -1,8 +1,8 @@
 {{/* Display author list (local override).
      - Reads names straight from the page's `authors` front matter (works even for pages that are not
        rendered, e.g. publications, where the authors taxonomy is not populated).
-     - An author whose profile page (content/authors/<name>/) has `highlight_name: true` is shown in bold,
-       using `short_name` from that profile if set (e.g. "CG").
+     - An author whose profile page (content/authors/<name>/) has `highlight_name: true` is shown
+       by `short_name` from that profile if set (e.g. "CG"), in normal weight.
      - `equal_contribution: N` on a page adds an asterisk to its first N authors. */}}
 
 {{ with .Params.authors }}
@@ -16,7 +16,7 @@
       {{- if $highlight }}{{ with .Params.short_name }}{{ $display = . }}{{ end }}{{ end -}}
     {{- end -}}
     {{- if gt $index 0 }}, {{ end -}}
-    <span{{ if $highlight }} class="font-bold"{{ end }}>{{ $display }}</span>
+    <span>{{ $display }}</span>
     {{- if lt $index $equal -}}<sup title="Equal contribution" aria-label="equal contribution">*</sup>{{- end -}}
   {{- end -}}
 {{- end -}}
