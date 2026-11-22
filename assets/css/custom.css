@@ -3,3 +3,25 @@
   /* padding-top: 3.25rem;   ~20px */
   /* padding-bottom: 0.25rem; */
 /* } */
+
+/* Card used by collection blocks with `design.card: true` (News, Recent publications on the homepage) */
+.hbx-card {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 2.25rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(238 242 255 / 0.6));
+  border: 1px solid rgb(99 102 241 / 0.15);
+  box-shadow: 0 10px 30px -12px rgb(30 27 75 / 0.25);
+}
+.dark .hbx-card {
+  background: linear-gradient(135deg, rgb(31 41 55 / 0.8), rgb(49 46 129 / 0.25));
+  border-color: rgb(129 140 248 / 0.18);
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+/* List views inside the card start right under the heading, with the same gap for every view */
+.hbx-card-body > div:first-child { margin-top: 0; max-width: none; padding-left: 0; padding-right: 0; }
+.hbx-card-body .pub-list-item:last-child { margin-bottom: 0 !important; }
+@media (max-width: 640px) {
+  .hbx-card { padding: 1.25rem 1rem; border-radius: 1rem; }
+}

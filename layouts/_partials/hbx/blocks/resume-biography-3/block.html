@@ -30,7 +30,7 @@
 {{ $shape_classes := dict "circle" "rounded-full" "square" "rounded-none" "rounded" "rounded-lg" }}
 {{ $shape_class := index $shape_classes $avatar_shape | default "rounded-full" }}
 
-<div class="resume-biography py-8 px-4 sm:py-12 md:py-16 lg:py-24 xl:py-32 relative overflow-hidden">
+<div class="resume-biography pt-12 pb-16 px-4 sm:pt-14 sm:pb-18 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24 xl:pt-22 xl:pb-28 relative overflow-hidden">
   {{/* Add subtle top gradient for navbar transition */}}
   <div class="max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
@@ -198,8 +198,8 @@
                   <p class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                     {{ .area }}{{ with .year }}, {{ . }}{{ end }}
                   </p>
-                  <p class="text-gray-600 dark:text-gray-400 font-medium mt-1">{{ .institution }}</p>
-                  {{ with .honors }}<p class="text-sm italic text-gray-500 dark:text-gray-400 mt-0.5">{{ . }}</p>{{ end }}
+                  {{ with .honors }}<p class="text-sm italic text-gray-500 dark:text-gray-400 mt-1">{{ . }}</p>{{ end }}
+                  <p class="text-gray-600 dark:text-gray-400 font-medium {{ if .honors }}mt-0.5{{ else }}mt-1{{ end }}">{{ .institution }}</p>
                 </div>
               </div>
             </div>

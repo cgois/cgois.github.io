@@ -25,6 +25,9 @@ sections:
     design:
       # Apply a gradient background
       css_class: hbx-bg-gradient
+      # Section padding [top, right, bottom, left]; the vertical gaps are set inside the block itself
+      spacing:
+        padding: ['0', '0', '0', '0']
       # Avatar customization
       avatar:
         size: medium # Options: small (150px), medium (200px, default), large (320px), xl (400px), xxl (500px)
@@ -56,6 +59,7 @@ sections:
     id: news
     content:
       title: News
+      icon: newspaper
       count: 10
       archive:
         text: 'See all'
@@ -65,9 +69,13 @@ sections:
       sort_ascending: false
     design:
       view: hbx/simplelist
+      card: true
+      spacing:
+        padding: ['3rem', '0', '1.5rem', '0']
   - block: collection
     content:
       title: Recent publications
+      icon: book-open
       text: ''
       count: 10
       filters:
@@ -76,6 +84,9 @@ sections:
         exclude_featured: false
     design:
       view: citation
+      card: true
+      spacing:
+        padding: ['1.5rem', '0', '6rem', '0']
 #   - block: collection
 #     id: talks
 #     content:
