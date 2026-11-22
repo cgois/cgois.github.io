@@ -56,7 +56,9 @@ sections:
     id: news
     content:
       title: News
-      count: 6
+      count: 10
+      archive:
+        text: 'See all'
       filters:
         folders: [news]
       sort_by: Date
@@ -67,6 +69,7 @@ sections:
     content:
       title: Recent publications
       text: ''
+      count: 10
       filters:
         folders:
           - publications

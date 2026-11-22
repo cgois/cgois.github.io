@@ -1,0 +1,19 @@
+{{/* One news entry. Linked only if `link:` is set in front matter, or the item has body text. */}}
+{{- $link := "" -}}
+{{- $external := false -}}
+{{- with .Params.link -}}
+  {{- $link = . -}}
+  {{- $external = strings.HasPrefix . "http" -}}
+{{- else -}}
+  {{- if .Content -}}{{- $link = .RelPermalink -}}{{- end -}}
+{{- end -}}
+<li class="my-1">
+  {{- if $link -}}
+    <a href="{{ $link }}"{{ if $external }} target="_blank" rel="noopener"{{ end }} class="font-medium text-primary-600 dark:text-primary-400 underline decoration-primary-300/60 underline-offset-2 hover:decoration-2">{{ .Title }}</a>
+  {{- else -}}
+    <span>{{ .Title }}</span>
+  {{- end }}
+  {{- with .Date }}
+    <span class="text-sm text-gray-500 whitespace-nowrap">({{ .Format "2006-01-02" }})</span>
+  {{- end }}
+</li>

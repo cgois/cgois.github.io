@@ -60,6 +60,7 @@ interests:
 education:
   - area: Ph.D. in Physics
     institution: Universität Siegen
+    honors: summa cum laude
     icon: ""
     # date_start: 2015-09-01
     date_end: 2025-06-01

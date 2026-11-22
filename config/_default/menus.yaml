@@ -19,9 +19,6 @@ main:
   - name: Blog
     url: blog/
     weight: 50
-  - name: Personal
-    url: personal/
-    weight: 60
   # - name: Talks
   #   url: /#talks
   #   weight: 13
