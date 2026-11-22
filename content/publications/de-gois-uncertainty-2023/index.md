@@ -4,6 +4,8 @@ authors:
 - Carlos de Gois
 - Kiara Hansenne
 - Otfried Gühne
+# First two authors contributed equally (rendered as asterisks)
+equal_contribution: 2
 date: '2023-06-01'
 publishDate: '2025-10-29T13:25:10.344053Z'
 publication_types:

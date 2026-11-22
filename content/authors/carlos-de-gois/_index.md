@@ -22,6 +22,8 @@ superuser: true
 
 # Highlight the author in author lists? (true/false)
 highlight_name: true
+# Short form of the name shown (in bold) in publication author lists
+short_name: CG
 
 # Role/position/tagline
 role: Postdoc

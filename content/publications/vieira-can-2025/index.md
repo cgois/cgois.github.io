@@ -7,6 +7,8 @@ authors:
 - Lucas E. A. Porto
 - Sébastien Designolle
 - Marco Túlio Quintino
+# First two authors contributed equally (rendered as asterisks)
+equal_contribution: 2
 date: '2025-10-01'
 publishDate: '2025-10-29T13:25:10.297460Z'
 publication_types:
