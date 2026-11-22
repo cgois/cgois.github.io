@@ -32,3 +32,18 @@ html:not(.dark),
 html:not(.dark) body {
   background-color: #f6f7fb;
 }
+
+/* Dark theme: instead of a flat near-black, a deep slate base with faint, fixed colour glows
+   (same hues as the cover gradient, much fainter) so long pages don't look flat. */
+html.dark,
+html.dark body {
+  background-color: #15171d;
+}
+html.dark body {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 10% 15%, hsla(225, 45%, 22%, 0.45), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 90% 35%, hsla(170, 40%, 18%, 0.30), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 20% 90%, hsla(275, 40%, 20%, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 95%, hsla(30, 40%, 16%, 0.25), transparent 70%);
+  background-attachment: fixed;
+}
