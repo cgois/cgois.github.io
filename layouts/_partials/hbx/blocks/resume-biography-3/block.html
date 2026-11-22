@@ -173,59 +173,46 @@
         </div>
         {{ end }}
 
-        {{/* Education Section */}}
+        {{/* Education Section (local: compact cards; heading sized like the Interests heading) */}}
         {{ with $person.education }}
-        <div class="mb-16">
-          <div class="flex items-center gap-4 mb-8">
+        <div class="mb-10">
+          <div class="flex items-center gap-4 mb-6">
             <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
               {{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
             </div>
             {{ $education_heading := $block.content.headings.education | default (i18n "education") }}
-            <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $education_heading | markdownify }}</h3>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $education_heading | markdownify }}</h3>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div class="edu-cards">
             {{ range . }}
-            <div class="group h-full flex flex-col bg-gradient-to-br from-white/90 to-primary-50/30 dark:from-gray-800/90 dark:to-primary-900/20 rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary-200 dark:hover:border-primary-800 backdrop-blur-md">
-              <div class="flex gap-4">
-                <div class="flex-shrink-0 w-12 h-12 bg-white dark:bg-gray-800 ring-1 ring-gray-200 dark:ring-gray-700 rounded-full flex items-center justify-center shadow-md">
-                  {{ if .icon }}
-                    {{ partial "functions/get_icon" (dict "name" .icon "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
-                  {{else}}
-                    {{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
-                  {{end}}
-                </div>
-                <div class="flex-1 flex-grow">
-                  <p class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                    {{ .area }}{{ with .year }}, {{ . }}{{ end }}
-                  </p>
-                  {{ with .honors }}<p class="text-sm italic text-gray-500 dark:text-gray-400 mt-1">{{ . }}</p>{{ end }}
-                  <p class="text-gray-600 dark:text-gray-400 font-medium {{ if .honors }}mt-0.5{{ else }}mt-1{{ end }}">{{ .institution }}</p>
-                </div>
+            {{ $year := .year }}
+            {{ with .date_end }}{{ $year = (time .).Format "2006" }}{{ end }}
+            <div class="edu-card">
+              <div class="edu-row">
+                <span class="edu-degree">{{ .area }}</span>
+                {{ with $year }}<span class="edu-year">{{ . }}</span>{{ end }}
               </div>
+              {{ with .honors }}<div class="edu-honors">{{ . }}</div>{{ end }}
+              <div class="edu-inst">{{ .institution }}</div>
             </div>
             {{ end }}
           </div>
         </div>
         {{ end }}
 
-        {{/* Interests Section */}}
+        {{/* Interests Section (local: smaller chips) */}}
         {{ with $person.interests }}
         <div>
-          <div class="flex items-center gap-4 mb-8">
+          <div class="flex items-center gap-4 mb-6">
             <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
               {{ partial "functions/get_icon" (dict "name" "sparkles" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
             </div>
             {{ $interests_heading := $block.content.headings.interests | default (i18n "interests") }}
             <h3 class="text-xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $interests_heading | markdownify }}</h3>
           </div>
-          <div class="flex flex-wrap gap-3">
+          <div class="interest-chips">
             {{ range . }}
-            <span class="inline-block bg-primary-50 dark:bg-gray-800 text-primary-800 dark:text-primary-200 text-base font-medium px-4 py-2 rounded-full border border-primary-200/50 dark:border-primary-800/50
-                           hover:bg-primary-100 
-                           dark:hover:bg-primary-500 dark:hover:text-gray-900 dark:hover:border-primary-500
-                           transition-all duration-200 cursor-default">
-              {{ . | markdownify | emojify }}
-            </span>
+            <span class="interest-chip">{{ . | markdownify | emojify }}</span>
             {{ end }}
           </div>
         </div>
