@@ -95,3 +95,14 @@ html.dark body {
 
 /* "See all" buttons: the theme has no dark hover colour, so it flashed light gray-50 in dark mode */
 .dark .hbx-archive-btn:hover { background-color: rgb(55 65 81); color: rgb(229 231 235); }
+
+/* Navbar: with no brand text on the left, centre the desktop menu on the page itself
+   (otherwise the search/theme icons on the right push it off-centre). Mobile menu unaffected. */
+@media (min-width: 1024px) {
+  #nav-menu {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
