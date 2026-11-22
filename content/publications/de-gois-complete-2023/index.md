@@ -7,6 +7,8 @@ authors:
 - Otfried Gühne
 date: '2023-07-01'
 publishDate: '2025-10-29T13:25:10.336466Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: '*Phys. Rev. Lett.* 131, 010201'
 publication_types:
 - article-journal
 publication: '*Physical Review Letters*'

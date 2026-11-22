@@ -89,3 +89,9 @@ html.dark body {
 .dark .interest-chip { background: rgb(31 41 55 / .75); color: rgb(199 210 254); border-color: rgb(129 140 248 / .22); }
 .dark .interest-chip:hover { background: rgb(49 46 129 / .6); }
 .interest-chip p { display: inline; margin: 0; }
+
+.edu-sup { font-size: .78rem; line-height: 1.3; margin-top: .2rem; color: rgb(107 114 128); }
+.dark .edu-sup { color: rgb(148 155 168); }
+
+/* "See all" buttons: the theme has no dark hover colour, so it flashed light gray-50 in dark mode */
+.dark .hbx-archive-btn:hover { background-color: rgb(55 65 81); color: rgb(229 231 235); }

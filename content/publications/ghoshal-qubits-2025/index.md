@@ -10,6 +10,8 @@ authors:
 equal_contribution: 2
 date: '2025-12-12'
 publishDate: '2026-11-22T00:00:00Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: 'arXiv:2512.11726'
 publication_types:
 - manuscript
 publication: '*arXiv*'

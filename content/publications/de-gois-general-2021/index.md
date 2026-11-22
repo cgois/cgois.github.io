@@ -9,6 +9,8 @@ authors:
 - Rafael Rabelo
 date: '2021-07-01'
 publishDate: '2025-10-29T13:25:10.328559Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: '*PRX Quantum* 2, 030311'
 publication_types:
 - article-journal
 publication: '*PRX Quantum*'

@@ -97,17 +97,17 @@
             <p class="text-lg text-gray-600 dark:text-gray-400">({{ . }})</p>
           {{- end -}}
           
-          {{ with $person.role }}
-            <p class="text-2xl font-semibold text-primary-600 dark:text-primary-400">{{ . | markdownify | emojify }}</p>
-          {{ end }}
-          
-          {{ range $person.organizations }}
-            <p class="text-lg text-gray-700 dark:text-gray-300">
-              {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{{ end }}
+          {{/* Local: "Role @ Organisation" on one line (role bold purple, organisation thinner gray) */}}
+          <p class="text-2xl leading-snug">
+            {{- with $person.role }}<span class="font-semibold text-primary-600 dark:text-primary-400">{{ . | markdownify | emojify }}</span>{{ end -}}
+            {{- range $person.organizations }}
+              <span class="text-xl font-normal text-gray-600 dark:text-gray-400 whitespace-nowrap">&nbsp;@&nbsp;
+              {{- with .url }}<a href="{{ . }}" target="_blank" rel="noopener" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{{ end -}}
               {{ .name }}
-              {{ if .url }}</a>{{ end }}
-            </p>
-          {{ end }}
+              {{- if .url }}</a>{{ end -}}
+              </span>
+            {{- end -}}
+          </p>
         </div>
 
         {{/* Social Icons */}}
@@ -194,6 +194,7 @@
               </div>
               {{ with .honors }}<div class="edu-honors">{{ . }}</div>{{ end }}
               <div class="edu-inst">{{ .institution }}</div>
+              {{ with .supervisor }}<div class="edu-sup">Supervisor: {{ . }}</div>{{ end }}
             </div>
             {{ end }}
           </div>

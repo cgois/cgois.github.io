@@ -13,6 +13,8 @@ authors:
 - Otfried Gühne
 date: '2025-08-01'
 publishDate: '2025-10-29T13:25:10.305637Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: '*Phys. Rev. Lett.* 135, 060801'
 publication_types:
 - article-journal
 publication: '*Physical Review Letters*'

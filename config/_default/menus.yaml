@@ -7,7 +7,7 @@ main:
   - name: Home
     url: /
     weight: 10
-  - name: Projects
+  - name: Research
     url: projects/
     weight: 40
   - name: News

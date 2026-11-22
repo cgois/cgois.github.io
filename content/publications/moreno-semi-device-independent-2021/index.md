@@ -8,6 +8,8 @@ authors:
 - Rafael Chaves
 date: '2021-02-01'
 publishDate: '2025-10-29T13:25:10.287149Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: '*Phys. Rev. A* 103, 022426'
 publication_types:
 - article-journal
 publication: '*Physical Review A*'

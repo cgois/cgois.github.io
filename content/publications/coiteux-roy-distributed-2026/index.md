@@ -9,6 +9,8 @@ authors:
 - Isadora Veeren
 date: '2026-08-12'
 publishDate: '2026-11-22T00:00:00Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: 'arXiv:2608.11720'
 publication_types:
 - manuscript
 publication: '*arXiv*'

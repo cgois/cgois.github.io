@@ -8,6 +8,8 @@ authors:
 equal_contribution: 2
 date: '2023-06-01'
 publishDate: '2025-10-29T13:25:10.344053Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: '*Phys. Rev. A* 107, 062211'
 publication_types:
 - article-journal
 publication: '*Physical Review A*'

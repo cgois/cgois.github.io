@@ -8,6 +8,8 @@ authors:
 - Rafael Rabelo
 date: '2023-11-01'
 publishDate: '2025-10-29T13:25:10.313691Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: '*New J. Phys.* 25, 113004'
 publication_types:
 - article-journal
 publication: '*New Journal of Physics*'

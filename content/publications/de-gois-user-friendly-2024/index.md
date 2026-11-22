@@ -5,6 +5,8 @@ authors:
 - Matthias Kleinmann
 date: '2024-06-01'
 publishDate: '2025-10-29T13:25:10.321153Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: '*Phys. Rev. A* 109, 062417'
 publication_types:
 - article-journal
 publication: '*Physical Review A*'

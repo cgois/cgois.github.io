@@ -5,6 +5,8 @@ authors:
 - Carlos de Gois
 date: '2025-01-01'
 publishDate: '2025-10-29T13:25:10.358772Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: 'PhD thesis, Universität Siegen'
 publication_types:
 - thesis
 abstract: 'Quantum systems offer significant advantages in information processing

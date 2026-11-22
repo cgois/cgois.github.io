@@ -21,7 +21,7 @@ sections:
       headings:
         about: 'About'
         education: ''
-        interests: ''
+        interests: 'Research interests'
     design:
       # Apply a gradient background
       css_class: hbx-bg-gradient

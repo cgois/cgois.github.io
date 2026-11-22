@@ -21,6 +21,8 @@ authors:
 - Ming Gong
 date: '2026-07-26'
 publishDate: '2026-11-22T00:00:00Z'
+# Venue as shown in publication lists (year is appended automatically)
+publication_short: 'arXiv:2607.23574'
 publication_types:
 - manuscript
 publication: '*arXiv*'

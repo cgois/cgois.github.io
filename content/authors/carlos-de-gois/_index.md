@@ -51,17 +51,15 @@ profiles:
   #   url: https://www.linkedin.com/in/alexjohnsonai/
 
 interests:
-  - Quantum Information
-  - Steering
-  - Prepare-and-measure
-  - Nonlocality
-  - Quantum State Tomography
-  - Semidefinite Programming
-  - Noncommutative Polynomial Optimisation
+  - Quantum information
+  - Tomography
+  - Optimization
+  - Distributed computing
 
 education:
   - area: Ph.D. in Physics
     institution: Universität Siegen
+    supervisor: Otfried Gühne
     honors: summa cum laude
     icon: ""
     # date_start: 2015-09-01
@@ -73,6 +71,7 @@ education:
       url: 'https://doi.org/10.25819/ubsi/10714'
   - area: M.Sc. in Physics
     institution: Universidade de Campinas
+    supervisor: Rafael Rabelo
     icon: ""
     # date_start: 2013-09-01
     date_end: 2021-08-01
@@ -83,6 +82,7 @@ education:
       url: 'https://hdl.handle.net/20.500.12733/1252'
   - area: B.Sc. in Physics
     institution: Universidade de Campinas
+    supervisor: Rafael Rabelo
     icon: ""
     # date_start: 2009-09-01
     date_end: 2019-07-01
@@ -172,7 +172,9 @@ awards:
 I am a postdoctoral researcher at Inria, working in the [PhIQus group](https://team.inria.fr/phiqus/) with Marc-Olivier Renou. I completed my Ph.D. in the [TQO group](https://www.physik.uni-siegen.de/tqo/) at Universität Siegen under the supervision of Otfried Gühne, and my M.Sc. and B.Sc. in Physics at Universidade de Campinas, where I was part of the [MathFoundQ](https://www.ime.unicamp.br/~mfq/) group with Rafael Rabelo.
 
 ### Research
-My research focuses on the interface between quantum information theory and optimisation. I am interested in various aspects of quantum correlations (entanglement, steering, nonlocality, prepare-and-measure), statistical analysis of quantum state tomography, and in optimisation methods with applications to quantum information (semidefinite programming, noncommutative polynomial optimization). Part of my work involves numerical methods, some of which I contribute to the [Ket.jl](https://github.com/dev-ket/Ket.jl) library.
+I am interested in quantum information in a broad sense. My main research topics include quantum correlations (entanglement, steering, nonlocality, and prepare-and-measure), statistical analysis of quantum state tomography, applied optimization methods (semidefinite programming, noncommutative polynomial optimization), and more recently the theory of distributed quantum algorithms. Part of my work involves numerical methods, some of which I contribute to the [Ket.jl](https://github.com/dev-ket/Ket.jl) library.
 
+<!--
 ### Other
 Outside of research, I like computers, literature, linguistics, music, bouldering, hiking and cycling. 
+-->
