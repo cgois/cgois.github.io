@@ -15,8 +15,8 @@ resources/
 # Hugo build lock
 .hugo_build.lock
 
-# Hugo stats
-hugo_stats.json
+# Hugo stats (site root only; the vendored theme ships its own copies, which must be committed)
+/hugo_stats.json
 
 # Auto-generated JS config
 **/assets/jsconfig.json
@@ -49,9 +49,9 @@ node_modules/
 # Generated Content
 # ============================================================================
 
-# Pagefind search index
-pagefind/
-static/pagefind/
+# Pagefind search index (site root only; the vendored theme's assets/dist/pagefind UI files must be committed)
+/pagefind/
+/static/pagefind/
 
 # ============================================================================
 # Operating System
